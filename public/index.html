@@ -157,12 +157,43 @@ label.f textarea{min-height:120px;line-height:1.6}
 .pwgate{position:relative;left:auto;bottom:auto;transform:none;margin:auto}
 .pwrow{display:flex;gap:8px}
 .pwrow input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-size:16px}
+.panel.wide{width:min(720px,calc(100% - 24px))}
+.tabs button.edit{color:var(--accent)}
+.tabs button.edit.on{color:var(--accent);box-shadow:0 -2px 0 var(--accent) inset}
+.tabs button .udot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:4px;vertical-align:2px}
+.pb .fset{background:#fff}
+.savebar{position:sticky;bottom:-24px;margin:0 -20px -24px;padding:12px 20px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.savebar .st{font-size:13px;color:var(--muted);margin-right:auto}
+.savebar .st.dirty{color:var(--warn);font-weight:700}
+.go.sm{padding:8px 20px;font-size:15px;box-shadow:0 3px 0 #d9603f}
+.edit-hint{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:8px 12px}
+.todo-go{margin-top:8px}
+.pinrow{display:flex;gap:8px;margin-top:10px}
+.pinrow input,.pinset input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-size:20px;letter-spacing:.5em;text-align:center;background:#fff}
+.pinrow input:focus,.pinset input:focus{border-color:var(--accent);outline:none}
+.pinset{display:flex;flex-direction:column;gap:8px}
+.pinset label{font-size:13px;font-weight:700;color:var(--muted);text-align:left}
+.slist small .upd{color:var(--accent);font-weight:700}
+.slist button.on small .upd{color:#ffd3c4}
+.conflict{background:var(--warn-soft);border:1px solid #f3b8a6;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.conflict b{color:var(--warn)}
+.conflict div{display:flex;gap:8px;flex-wrap:wrap}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hist .hi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.hist .hh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hist .hh b{font-variant-numeric:tabular-nums}
+.who-tag{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--deep)}
+.who-tag.stu{background:var(--sun-soft);color:#a8741a}
+.hist .hs{font-size:13px;color:var(--muted);margin-right:auto}
+.hist details{margin-top:6px;font-size:13.5px}
+.hist details ul{margin:4px 0;padding-left:1.2em}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
 @media (max-width:760px){
   .brand h1{font-size:26px}
   .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:64%;border-radius:22px}
+  .panel.wide{width:auto;height:88%}
   .gate{bottom:72px}
   .adm{grid-template-columns:1fr;grid-template-rows:200px 1fr}
   .adm-side{border-right:none;border-bottom:1px solid var(--line)}
@@ -185,6 +216,11 @@ label.f textarea{min-height:120px;line-height:1.6}
     <input id="nameIn" placeholder="你的名字" maxlength="20">
     <button class="go" id="goBtn">登島</button>
   </form>
+  <form id="pinForm" class="pinrow" hidden autocomplete="off">
+    <label for="pinIn" hidden>4 位數密碼</label>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="4" placeholder="密碼" autocomplete="off">
+    <button class="go">進入</button>
+  </form>
   <div class="msg" id="loginMsg" role="status"></div>
   <div class="hint" id="loginHint">只會看到你自己的盤點、解方和預算</div>
 </div>
@@ -200,6 +236,7 @@ label.f textarea{min-height:120px;line-height:1.6}
       <button role="tab" data-tab="home" class="on">我的島屋</button>
       <button role="tab" data-tab="quad">盤點的問題</button>
       <button role="tab" data-tab="sol">解方與預算</button>
+      <button role="tab" data-tab="edit" class="edit">填寫作業</button>
     </div>
   </div>
   <div class="pb" id="pBody"></div>
@@ -207,18 +244,23 @@ label.f textarea{min-height:120px;line-height:1.6}
 
 <div class="hud"><button class="icon" id="zin" aria-label="拉近">＋</button><button class="icon" id="zout" aria-label="拉遠">－</button></div>
 <button class="teacher-btn" id="teacherBtn">老師後台</button>
+<div class="admin" id="pinSetBox" hidden><form class="gate pwgate" id="pinSetForm" autocomplete="off"><h2>設定你的島屋密碼</h2><p>第一次登島，請設一組 4 位數密碼。之後要用名字加密碼才能進島屋，別人就改不到你的作業。</p>
+<div class="pinset"><label for="pinNew">4 位數密碼</label><input id="pinNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><label for="pinNew2">再輸入一次</label><input id="pinNew2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><button class="go">設定好了</button></div>
+<div class="msg" id="pinSetMsg" role="status"></div><div class="hint">忘記密碼時，請老師幫你重設。</div></form></div>
 <div class="admin" id="pwBox" hidden><form class="gate pwgate" id="pwForm"><h2>老師登入</h2><p>輸入在 Netlify 設定的老師密碼</p><div class="pwrow"><label for="pwIn" hidden>老師密碼</label><input id="pwIn" type="password" placeholder="老師密碼" autocomplete="current-password"><button class="go">進入</button></div><div class="msg" id="pwMsg" role="status"></div><button type="button" class="btn" id="pwCancel">取消</button></form></div>
 
 <div class="admin" id="admin" hidden>
   <div class="adm">
     <div class="adm-side">
-      <div class="top"><h2>老師後台</h2><label for="admQ" hidden>搜尋</label><input id="admQ" placeholder="搜尋名字或地點"></div>
+      <div class="top"><h2>老師後台</h2><button class="btn" id="reloadAll" style="margin-bottom:8px">重新整理名單</button><label for="admQ" hidden>搜尋</label><input id="admQ" placeholder="搜尋名字或地點"></div>
       <div class="slist" id="slist"></div>
       <div class="bot"><button class="btn" id="seedBtn">放上課堂的同學資料</button><button class="btn" id="addStu">＋ 新增同學</button><button class="btn" id="closeAdm">回到島上</button></div>
     </div>
     <div class="adm-main">
       <div class="adm-bar"><h3 id="edTitle">選一位同學開始編輯</h3><span class="dirty" id="dirty" hidden>尚未儲存</span>
         <button class="btn" id="preview" hidden>用他的身分預覽</button>
+        <button class="btn" id="histBtn" hidden>修改紀錄</button>
+        <button class="btn" id="pinReset" hidden>重設密碼</button>
         <button class="btn" id="discard" hidden>放棄修改</button>
         <button class="btn danger" id="delStu" hidden>刪除</button>
         <button class="btn pri" id="save" disabled>儲存</button></div>
@@ -514,8 +556,8 @@ function focusPlot(){
 function applyOffset(){
   if(!camera)return;const w=innerWidth,h=innerHeight;
   if(current&&!$("panel").hidden){
-    if(w>=760)camera.setViewOffset(w,h,Math.min(460,w*.5)/2,0,w,h);
-    else camera.setViewOffset(w,h,0,h*.64/2-20,w,h);
+    if(w>=760)camera.setViewOffset(w,h,Math.min($("panel").classList.contains("wide")?740:460,w*.6)/2,0,w,h);
+    else camera.setViewOffset(w,h,0,h*($("panel").classList.contains("wide")?.88:.64)/2-20,w,h);
   }else camera.clearViewOffset();
 }
 function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();applyOffset();if(!current)landingView()}
@@ -557,6 +599,8 @@ function tick(){
 
 /* ---------- student panel ---------- */
 let tab="home";
+let MYPIN="",draft=null,sDirty=false,sSaving=false;
+const draftKey=()=>"jfd_draft_"+current;
 function renderPanel(){
   const rec=STUDENTS[current];if(!rec){logout();return}
   const a=analyze(rec);
@@ -566,12 +610,15 @@ function renderPanel(){
   $("pStarsTxt").textContent=`${a.done} / 5`;
   tagEl.innerHTML=`${esc(rec.name)}的島屋<small>${esc(rec.place||"")}</small>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  $("panel").classList.toggle("wide",tab==="edit");applyOffset();
+  const eb=document.querySelector('.tabs button[data-tab="edit"]');eb.innerHTML="填寫作業"+(sDirty?'<i class="udot" title="尚未儲存"></i>':"");eb.hidden=previewing;
+  if(tab==="edit"){renderEdit();return}
   let h="";
   if(tab==="home"){
     if(CFG.notice)h+=`<div class="notice"><b>老師的公告</b>${esc(CFG.notice)}</div>`;
     if(rec.note)h+=`<div class="advice"><b>老師給你的話</b><p>${esc(rec.note)}</p></div>`;
     h+=`<div><div class="h3">島屋怎麼蓋起來</div><ol class="steps">${STEP_INFO.map(([t,piece],i)=>`<li class="${a.steps[i]?"done":""}"><span class="ck">${a.steps[i]?"✓":i+1}</span><span>${t}<small>完成就會${piece}</small></span></li>`).join("")}</ol></div>`;
-    h+=`<div><div class="h3">接下來的任務</div>${a.todo.length?`<ul class="todo">${a.todo.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>`:`<div class="none">任務全部完成，島屋燈火通明！</div>`}</div>`;
+    h+=`<div><div class="h3">接下來的任務</div>${a.todo.length?`<ul class="todo">${a.todo.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>${previewing?"":`<div class="todo-go"><button class="go sm" data-goedit="1">去填寫作業</button></div>`}`:`<div class="none">任務全部完成，島屋燈火通明！</div>`}</div>`;
     if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
   }else if(tab==="quad"){
     h+=`<div class="quad">${QUAD.map(([k,t,s])=>{const arr=(rec.quad||{})[k]||[];return `<div class="cell"><div class="ct"><b>${t}</b><small>${s}</small><span>${arr.length} 筆</span></div>${arr.length?`<ol>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<div class="empty">還沒填。空下來的格子，就是接下來幾週的功課。</div>`}</div>`}).join("")}</div>`;
@@ -593,8 +640,72 @@ function renderPanel(){
     }else if(a.hasP)h+=`<div class="none">提出解方後，再列出每一個項目的單價、數量與次數。</div>`;
   }
   $("pBody").innerHTML=h;
+  $("pBody").querySelectorAll("[data-goedit]").forEach(b=>b.onclick=()=>{tab="edit";renderPanel();$("pBody").scrollTop=0});
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderPanel();$("pBody").scrollTop=0});
+
+function startDraft(){
+  const rec=STUDENTS[current];
+  draft={place:rec.place||"",quad:clone(rec.quad||{}),ideas:clone(rec.ideas||[]),tables:clone(rec.tables||[])};
+  QUAD.forEach(([k])=>draft.quad[k]=draft.quad[k]||[]);
+  // 找回上次沒存的內容（例如不小心重新整理）
+  try{const sv=JSON.parse(localStorage.getItem(draftKey())||"null");
+    if(sv&&sv.base===(rec.updatedAt||0)&&sv.draft){draft=sv.draft;sDirty=true;setTimeout(()=>toast("已幫你找回上次還沒儲存的內容"),300)}}catch(e){}
+}
+function markS(){
+  sDirty=true;
+  try{localStorage.setItem(draftKey(),JSON.stringify({base:STUDENTS[current].updatedAt||0,draft}))}catch(e){}
+  const st=$("sSaveSt");if(st){st.textContent="尚未儲存";st.classList.add("dirty")}
+  const eb=document.querySelector('.tabs button[data-tab="edit"]');if(eb&&!eb.querySelector(".udot"))eb.insertAdjacentHTML("beforeend",'<i class="udot" title="尚未儲存"></i>');
+}
+function clearDraft(){sDirty=false;draft=null;try{localStorage.removeItem(draftKey())}catch(e){}}
+function renderEdit(){
+  if(!draft)startDraft();
+  const rec=STUDENTS[current],lines=a=>(a||[]).join("\n");
+  $("pBody").innerHTML=`
+  <div class="edit-hint">每一格一行寫一筆，寫完按最下面的「儲存」。島屋會跟著你的進度蓋起來。</div>
+  ${rec.advice?`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`:""}
+  <div class="fset"><h4>我的地方</h4>${field("你要盤點的地方","s_place",draft.place,{ph:"例如：西衛"})}</div>
+  <div class="fset"><h4>四象限盤點 <small style="font-weight:400;color:var(--muted)">一行一筆</small></h4><div class="frow">
+    ${QUAD.map(([k,t,sub])=>field(`${t}・${sub}`,"s_quad."+k,lines(draft.quad[k]),{area:true})).join("")}</div></div>
+  <div class="fset"><h4>我提出的解方 <small style="font-weight:400;color:var(--muted)">一行一個</small></h4>${field("解方","s_ideas",lines(draft.ideas),{area:true})}</div>
+  <div class="fset"><h4>預算表</h4><div class="edit-hint">填「單價、數量、次數」，右邊會自動幫你核算；紅字代表小計和算出來的不一樣。</div><div id="sBEd" style="display:flex;flex-direction:column;gap:10px"></div><div><button class="btn" id="sAddTbl">＋ 新增一張預算表</button></div></div>
+  <div class="savebar"><span class="st ${sDirty?"dirty":""}" id="sSaveSt">${sDirty?"尚未儲存":rec.updatedAt?"已儲存":"還沒有修改"}</span><button class="btn" id="sCancel">放棄修改</button><button class="go sm" id="sSave">儲存</button></div>`;
+  $("pBody").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{
+    const k=el.dataset.k.slice(2);
+    if(k.startsWith("quad."))draft.quad[k.slice(5)]=el.value.split("\n").map(x=>x.trim()).filter(Boolean);
+    else if(k==="ideas")draft.ideas=el.value.split("\n").map(x=>x.trim()).filter(Boolean);
+    else draft[k]=el.value;
+    markS();
+  });
+  $("sAddTbl").onclick=()=>{draft.tables.push({title:draft.tables.length?"方案"+(draft.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd($("sBEd"),draft,markS,"s");markS()};
+  renderBudgetEd($("sBEd"),draft,markS,"s");
+  $("sSave").onclick=saveMine;
+  let arm=null;
+  $("sCancel").onclick=()=>{const b=$("sCancel");if(!sDirty)return;
+    if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="再按一次確認放棄";clearTimeout(arm);arm=setTimeout(()=>{b.classList.remove("armed");b.textContent="放棄修改"},3000);return}
+    clearDraft();renderPanel();toast("已放棄修改")};
+}
+const STEP_DONE_MSG=["地基打好了","牆壁蓋起來了","屋頂蓋好了","旗子插上了","燈火點亮了"];
+async function saveMine(){
+  if(sSaving)return;if(!sDirty){toast("還沒有修改喔");return}
+  sSaving=true;$("sSave").disabled=true;$("sSaveSt").textContent="儲存中…";
+  const before=analyze(STUDENTS[current]);
+  try{
+    const d=await api("save",{name:STUDENTS[current].name,pin:MYPIN,student:draft});
+    clearDraft();STUDENTS={[d.id]:d.student};current=d.id;
+    const after=analyze(d.student);
+    const gained=after.steps.map((v,i)=>v&&!before.steps[i]?i:-1).filter(i=>i>=0);
+    placeMyHouse(current);renderPanel();
+    if(gained.length){celebrate();confetti();toast("島屋升級！"+gained.map(i=>STEP_DONE_MSG[i]).join("、"))}
+    else toast("已儲存");
+  }catch(err){
+    const st=$("sSaveSt");if(st){st.textContent="尚未儲存";st.classList.add("dirty")}
+    if(err.code==="pin_not_set"){openPinSet()}
+    else if(err.code==="bad_pin"||err.code==="pin_required"||err.code==="locked"){toast("密碼失效了（可能老師幫你重設過），內容已先保留，請重新登島")}
+    else toast("儲存失敗，請再按一次儲存");
+  }finally{sSaving=false;const b=$("sSave");if(b)b.disabled=false}
+}
 
 async function api(route,body){
   const r=await fetch("/api/"+route,body===undefined?{cache:"no-store"}:{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
@@ -603,40 +714,78 @@ async function api(route,body){
   return d;
 }
 function login(id,remember=true){
-  current=id;tab="home";
+  current=id;tab="home";draft=null;sDirty=false;
   if(remember){try{localStorage.setItem("jfd_island_name",STUDENTS[id].name)}catch(e){}}
   $("gate").hidden=true;$("panel").hidden=false;$("teacherBtn").hidden=true;
   placeMyHouse(id);renderPanel();applyOffset();focusPlot();
   setTimeout(()=>{celebrate();confetti()},700);
 }
 function logout(){
-  const wasPreview=previewing;previewing=false;current=null;STUDENTS={};
-  if(!wasPreview){try{localStorage.removeItem("jfd_island_name")}catch(e){}}
+  const wasPreview=previewing;previewing=false;current=null;STUDENTS={};MYPIN="";draft=null;sDirty=false;
+  if(!wasPreview){try{localStorage.removeItem("jfd_island_name");sessionStorage.removeItem("jfd_pin")}catch(e){}}
+  $("pinForm").hidden=true;$("pinIn").value="";$("pinSetBox").hidden=true;$("panel").classList.remove("wide");
   $("panel").hidden=true;$("gate").hidden=false;$("teacherBtn").hidden=false;removeMyHouse();applyOffset();landingView();
   $("nameIn").value="";$("loginMsg").textContent="";
 }
-$("leaveBtn").onclick=logout;
-async function tryLogin(name,remember){
-  const d=await api("login",{name});
+let leaveArm=null;
+$("leaveBtn").onclick=()=>{
+  const b=$("leaveBtn");
+  if(sDirty&&!b.classList.contains("armed")){b.classList.add("armed");b.textContent="作業還沒儲存，再按一次離開";clearTimeout(leaveArm);leaveArm=setTimeout(()=>{b.classList.remove("armed");b.textContent="離開島屋"},3500);return}
+  b.classList.remove("armed");b.textContent="離開島屋";logout();
+};
+async function tryLogin(name,remember,pin){
+  const d=await api("login",{name,pin:pin||undefined});
+  MYPIN=pin||"";try{if(MYPIN)sessionStorage.setItem("jfd_pin",MYPIN)}catch(e){}
   STUDENTS={[d.id]:d.student};login(d.id,remember);
+  if(!d.hasPin)openPinSet();
 }
+function pinError(err){
+  if(err.code==="bad_pin")return `密碼不對，還可以再試 ${err.data.left} 次。`;
+  if(err.code==="locked")return `錯太多次了，請等 ${err.data.wait||5} 分鐘再試，或請老師幫你重設密碼。`;
+  return null;
+}
+function askPin(name){
+  $("nameIn").value=name;$("pinForm").hidden=false;$("pinIn").value="";
+  $("loginMsg").textContent="這個島屋有密碼，請輸入你的 4 位數密碼。";$("pinIn").focus();
+}
+$("pinForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;
+  const name=$("nameIn").value.trim(),pin=$("pinIn").value.trim();
+  if(!/^\d{4}$/.test(pin)){$("loginMsg").textContent="密碼是 4 個數字。";$("pinIn").focus();return}
+  busy=true;$("loginMsg").innerHTML='<span class="waves">〰</span> 正在划船靠岸…';
+  try{await tryLogin(name,true,pin);$("loginMsg").textContent="";$("pinForm").hidden=true;$("pinIn").value=""}
+  catch(err){$("loginMsg").textContent=pinError(err)||(err.code==="not_found"?CFG.notFound:"船靠不了岸（連線失敗），請稍後再試。");$("pinIn").value="";$("pinIn").focus()}
+  finally{busy=false}
+});
+function openPinSet(){if(previewing)return;$("pinSetBox").hidden=false;$("pinSetMsg").textContent="";$("pinNew").value="";$("pinNew2").value="";setTimeout(()=>$("pinNew").focus(),100)}
+$("pinSetForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const a=$("pinNew").value.trim(),b=$("pinNew2").value.trim();
+  if(!/^\d{4}$/.test(a)){$("pinSetMsg").textContent="請輸入 4 個數字。";$("pinNew").focus();return}
+  if(a!==b){$("pinSetMsg").textContent="兩次輸入的不一樣，再試一次。";$("pinNew2").value="";$("pinNew2").focus();return}
+  try{await api("setpin",{name:STUDENTS[current].name,newPin:a});MYPIN=a;try{sessionStorage.setItem("jfd_pin",a)}catch(_){}
+    $("pinSetBox").hidden=true;toast("密碼設好了！記住它，下次登島要用。")}
+  catch(err){$("pinSetMsg").textContent=err.code==="pin_required"?"這個島屋剛剛已經設過密碼了，請重新登島。":"設定失敗，請再試一次。"}
+});
 let busy=false;
+$("nameIn").addEventListener("input",()=>{if(!$("pinForm").hidden){$("pinForm").hidden=true;$("loginMsg").textContent=""}});
 $("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();if(busy)return;
   const name=$("nameIn").value.trim();if(!name){$("nameIn").focus();return}
+  if(!$("pinForm").hidden){$("pinForm").requestSubmit();return}
   busy=true;$("goBtn").disabled=true;$("loginMsg").innerHTML='<span class="waves">〰</span> 正在划船靠岸…';
   try{await tryLogin(name,true);$("loginMsg").textContent=""}
   catch(err){
-    $("loginMsg").textContent=err.code==="not_found"?(err.data&&err.data.empty?"島上還沒有同學的資料，請老師先到後台放上資料。":CFG.notFound):"船靠不了岸（連線失敗），請稍後再試。";
-    $("nameIn").focus();
+    if(err.code==="pin_required"){askPin(name)}
+    else{$("loginMsg").textContent=pinError(err)||(err.code==="not_found"?(err.data&&err.data.empty?"島上還沒有同學的資料，請老師先到後台放上資料。":CFG.notFound):"船靠不了岸（連線失敗），請稍後再試。");$("nameIn").focus()}
   }finally{busy=false;$("goBtn").disabled=false}
 });
 // 同學在島上時，定期拿老師最新修改的內容
 async function refreshMine(){
-  if(!current||previewing)return;
-  try{const d=await api("login",{name:STUDENTS[current].name});
+  if(!current||previewing||sDirty||sSaving)return;
+  try{const d=await api("login",{name:STUDENTS[current].name,pin:MYPIN||undefined});
     if(JSON.stringify(d.student)!==JSON.stringify(STUDENTS[current])){STUDENTS={[d.id]:d.student};current=d.id;placeMyHouse(current);renderPanel()}}
-  catch(err){if(err.code==="not_found")logout()}
+  catch(err){if(err.code==="not_found"||err.code==="pin_required"||err.code==="bad_pin")logout()}
 }
 setInterval(refreshMine,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshMine()});
@@ -651,15 +800,16 @@ function applyCfg(){
 async function initData(){
   try{const d=await api("config");CFG=mergeCfg(d.config);applyCfg()}catch(e){}
   let saved=null;try{saved=localStorage.getItem("jfd_island_name")}catch(e){}
-  if(saved){try{await tryLogin(saved,false)}catch(e){try{localStorage.removeItem("jfd_island_name")}catch(_){}}}
+  let spin="";try{spin=sessionStorage.getItem("jfd_pin")||""}catch(e){}
+  if(saved){try{await tryLogin(saved,false,spin)}catch(e){if(e.code==="pin_required"||e.code==="bad_pin"){try{sessionStorage.removeItem("jfd_pin")}catch(_){}askPin(saved);return}try{localStorage.removeItem("jfd_island_name")}catch(_){}}}
   if(!current)$("nameIn").focus();
 }
 
 /* ---------- teacher admin ---------- */
-let edId=null,ed=null,edDirty=false;
+let edId=null,ed=null,edDirty=false,edBase=0,HASPIN={};
 const NEW_ID="__new__";
 function setDirty(v){edDirty=v;$("dirty").hidden=!v;$("save").disabled=!v;$("discard").hidden=!v}
-async function loadAll(){const d=await api("admin",{password:PW,action:"list"});ALL={};d.students.forEach(r=>ALL[r.id]=r.data);CFG=mergeCfg(d.config);applyCfg();renderStuList()}
+async function loadAll(){const d=await api("admin",{password:PW,action:"list"});ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
 $("teacherBtn").onclick=async()=>{
   if(!PW){try{PW=sessionStorage.getItem("jfd_pw")||""}catch(e){}}
   if(PW){try{await loadAll();$("admin").hidden=false;return}catch(e){PW=""}}
@@ -678,13 +828,15 @@ $("seedBtn").onclick=async()=>{
 };
 $("closeAdm").onclick=()=>{if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}$("admin").hidden=true};
 $("admQ").oninput=renderStuList;
+$("reloadAll").onclick=async()=>{try{await loadAll();toast("名單已更新")}catch(e){toast("更新失敗，請再試一次")}};
+const tfmt=t=>{if(!t)return"";const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 function sortedIds(){return Object.keys(ALL).sort((a,b)=>(ALL[a].order||999)-(ALL[b].order||999)||a.localeCompare(b))}
 function renderStuList(){
   const q=norm($("admQ").value);
   let h=`<button data-id="__cfg" class="${edId==="__cfg"?"on":""}"><span>網站文字與公告<small>登島畫面、所有人看到的公告</small></span></button><div class="sec">同學（${Object.keys(ALL).length}）</div>`;
   sortedIds().filter(id=>!q||norm(ALL[id].name).includes(q)||norm(ALL[id].place).includes(q)).forEach(id=>{
     const r=ALL[id],a=analyze(r);
-    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(5-a.done)}</span></button>`;
+    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}${HASPIN[id]?"・已設密碼":""}${r.updatedBy==="student"?`<br><span class="upd">同學更新 ${tfmt(r.updatedAt)}</span>`:""}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(5-a.done)}</span></button>`;
   });
   if(edId===NEW_ID)h+=`<button class="on"><span>${esc(ed.name||"新同學")}<small>尚未儲存</small></span></button>`;
   $("slist").innerHTML=h;
@@ -694,7 +846,7 @@ function openEditor(id){
   if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}
   edId=id;setDirty(false);
   if(id==="__cfg"){ed={...CFG_DEFAULT,...CFG};renderCfgEditor()}
-  else{ed=clone(ALL[id]);ed.quad=ed.quad||{};QUAD.forEach(([k])=>ed.quad[k]=ed.quad[k]||[]);ed.ideas=ed.ideas||[];ed.tables=ed.tables||[];renderStuEditor()}
+  else{ed=clone(ALL[id]);edBase=ALL[id].updatedAt||0;ed.quad=ed.quad||{};QUAD.forEach(([k])=>ed.quad[k]=ed.quad[k]||[]);ed.ideas=ed.ideas||[];ed.tables=ed.tables||[];renderStuEditor()}
   renderStuList();
 }
 $("addStu").onclick=()=>{
@@ -707,6 +859,8 @@ $("discard").onclick=()=>{const id=edId;setDirty(false);if(id===NEW_ID){edId=nul
 function barFor(kind){
   $("preview").hidden=kind!=="stu"||edId===NEW_ID;$("delStu").hidden=kind!=="stu"||edId===NEW_ID;
   $("delStu").classList.remove("armed");$("delStu").textContent="刪除";
+  $("histBtn").hidden=kind!=="stu"||edId===NEW_ID;$("pinReset").hidden=kind!=="stu"||edId===NEW_ID||!HASPIN[edId];
+  $("pinReset").classList.remove("armed");$("pinReset").textContent="重設密碼";
   $("edTitle").textContent=kind==="cfg"?"網站文字與公告":kind==="stu"?(ed.name||"新同學"):"選一位同學開始編輯";
 }
 function field(label,key,val,{area=false,hint="",ph=""}={}){
@@ -741,28 +895,29 @@ function renderStuEditor(){
     if(k==="name")$("edTitle").textContent=el.value||"新同學";
     setDirty(true);
   });
-  $("addTbl").onclick=()=>{ed.tables.push({title:ed.tables.length?"方案"+(ed.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd();setDirty(true)};
-  renderBudgetEd();
+  const tm=()=>setDirty(true);
+  $("addTbl").onclick=()=>{ed.tables.push({title:ed.tables.length?"方案"+(ed.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd($("bEd"),ed,tm,"a");setDirty(true)};
+  renderBudgetEd($("bEd"),ed,tm,"a");
 }
 function rowCalc(r){const v=[r.unit,r.qty,r.times].map(num).filter(x=>x!=null);if(!v.length)return["",false];const c=v.reduce((a,b)=>a*b,1),s=num(r.sub);return[`= ${fmt(c)}`,s!=null&&s!==c]}
-function renderBudgetEd(){
-  const box=$("bEd");
-  if(!ed.tables.length){box.innerHTML='<div class="none">還沒有預算表。</div>';return}
-  box.innerHTML=ed.tables.map((t,ti)=>`<div class="bt" data-ti="${ti}">
-    <div class="bt-head">${`<label class="f" for="bt${ti}">表名（只有一張可留白）<input id="bt${ti}" data-tf="title" value="${esc(t.title)}"></label>`}
-      <label class="f" for="btt${ti}" style="max-width:180px">填寫的合計 <small>留白＝自動加總</small><input id="btt${ti}" data-tf="total" value="${esc(t.total)}"></label>
+function renderBudgetEd(box,tgt,mark,pre){
+  if(!tgt.tables.length){box.innerHTML='<div class="none">還沒有預算表。</div>';return}
+  const again=()=>renderBudgetEd(box,tgt,mark,pre);
+  box.innerHTML=tgt.tables.map((t,ti)=>`<div class="bt" data-ti="${ti}">
+    <div class="bt-head"><label class="f" for="${pre}bt${ti}">表名（只有一張可留白）<input id="${pre}bt${ti}" data-tf="title" value="${esc(t.title)}"></label>
+      <label class="f" for="${pre}btt${ti}" style="max-width:180px">合計 <small>留白＝自動加總</small><input id="${pre}btt${ti}" data-tf="total" value="${esc(t.total)}"></label>
       <button class="btn danger" data-deltbl="${ti}">刪除這張表</button></div>
     <div style="overflow-x:auto"><table><thead><tr><th>項目</th><th>單價</th><th>數量</th><th>次數</th><th>小計</th><th class="n">核算</th><th></th></tr></thead><tbody>
-    ${t.rows.map((r,ri)=>{const [c,bad]=rowCalc(r);return `<tr data-ri="${ri}">${["item","unit","qty","times","sub"].map(f=>`<td><label hidden for="c${ti}_${ri}_${f}">${f}</label><input id="c${ti}_${ri}_${f}" data-rf="${f}" value="${esc(r[f])}"></td>`).join("")}<td class="calc ${bad?"bad":""}">${c}</td><td><button class="x" data-delrow="${ri}" aria-label="刪除這一列">✕</button></td></tr>`}).join("")}
+    ${t.rows.map((r,ri)=>{const [c,bad]=rowCalc(r);return `<tr data-ri="${ri}">${["item","unit","qty","times","sub"].map(f=>`<td><label hidden for="${pre}c${ti}_${ri}_${f}">${f}</label><input id="${pre}c${ti}_${ri}_${f}" data-rf="${f}" value="${esc(r[f])}"></td>`).join("")}<td class="calc ${bad?"bad":""}">${c}</td><td><button class="x" data-delrow="${ri}" aria-label="刪除這一列">✕</button></td></tr>`}).join("")}
     </tbody></table></div><div><button class="btn" data-addrow="${ti}">＋ 新增一列</button></div></div>`).join("");
   box.querySelectorAll(".bt").forEach(el=>{
-    const ti=+el.dataset.ti,t=ed.tables[ti];
-    el.querySelectorAll("[data-tf]").forEach(i=>i.oninput=()=>{t[i.dataset.tf]=i.value;setDirty(true)});
+    const ti=+el.dataset.ti,t=tgt.tables[ti];
+    el.querySelectorAll("[data-tf]").forEach(i=>i.oninput=()=>{t[i.dataset.tf]=i.value;mark()});
     el.querySelectorAll("tr[data-ri]").forEach(tr=>{const r=t.rows[+tr.dataset.ri];
-      tr.querySelectorAll("[data-rf]").forEach(i=>i.oninput=()=>{r[i.dataset.rf]=i.value;const [c,bad]=rowCalc(r);const cc=tr.querySelector(".calc");cc.textContent=c;cc.classList.toggle("bad",bad);setDirty(true)})});
-    el.querySelectorAll("[data-delrow]").forEach(b=>b.onclick=()=>{t.rows.splice(+b.dataset.delrow,1);renderBudgetEd();setDirty(true)});
-    el.querySelector("[data-addrow]").onclick=()=>{t.rows.push({item:"",unit:"",qty:"",times:"",sub:""});renderBudgetEd();setDirty(true)};
-    el.querySelector("[data-deltbl]").onclick=()=>{ed.tables.splice(ti,1);renderBudgetEd();setDirty(true)};
+      tr.querySelectorAll("[data-rf]").forEach(i=>i.oninput=()=>{r[i.dataset.rf]=i.value;const [c,bad]=rowCalc(r);const cc=tr.querySelector(".calc");cc.textContent=c;cc.classList.toggle("bad",bad);mark()})});
+    el.querySelectorAll("[data-delrow]").forEach(b=>b.onclick=()=>{t.rows.splice(+b.dataset.delrow,1);again();mark()});
+    el.querySelector("[data-addrow]").onclick=()=>{t.rows.push({item:"",unit:"",qty:"",times:"",sub:""});again();mark()};
+    el.querySelector("[data-deltbl]").onclick=()=>{tgt.tables.splice(ti,1);again();mark()};
   });
 }
 function cleanRec(r){
@@ -778,12 +933,53 @@ $("save").onclick=async()=>{
     else{
       const rec=cleanRec(ed);
       if(!rec.name){toast("請先填姓名");$("save").disabled=false;return}
-      const d=await api("admin",{password:PW,action:"save",id:edId===NEW_ID?"":edId,student:rec});
+      const d=await api("admin",{password:PW,action:"save",id:edId===NEW_ID?"":edId,student:rec,baseUpdatedAt:edBase,force:forceSave});forceSave=false;edBase=d.student.updatedAt||0;
       ALL[d.id]=d.student;edId=d.id;ed=clone(d.student);toast(`${d.student.name} 的資料已儲存`);
       if(current===d.id){STUDENTS={[d.id]:d.student};placeMyHouse(d.id);renderPanel()}
     }
     setDirty(false);barFor(edId==="__cfg"?"cfg":"stu");renderStuList();
-  }catch(e){$("save").disabled=false;toast(e.code==="duplicate"?"已經有同名的同學，請加註區別（例如加座號）":e.code==="forbidden"?"老師密碼失效，請重新登入":"儲存失敗，請再試一次")}
+  }catch(e){$("save").disabled=false;
+    if(e.code==="conflict"){showConflict(e.data.student);return}
+    toast(e.code==="duplicate"?"已經有同名的同學，請加註區別（例如加座號）":e.code==="forbidden"?"老師密碼失效，請重新登入":"儲存失敗，請再試一次")}
+};
+let forceSave=false;
+function showConflict(latest){
+  const box=document.createElement("div");box.className="conflict";
+  box.innerHTML=`<b>${esc(latest.name)} 在 ${tfmt(latest.updatedAt)} 剛更新了作業</b><span>你打開這頁之後，同學又存了檔。要用哪一份？</span><div><button class="btn pri" id="cfLoad">載入同學的最新版（放棄我的修改）</button><button class="btn" id="cfForce">用我的版本覆蓋</button></div>`;
+  $("edBody").prepend(box);$("edBody").scrollTop=0;
+  $("cfLoad").onclick=()=>{ALL[edId]=latest;setDirty(false);openEditor(edId);renderStuList();toast("已載入同學的最新版")};
+  $("cfForce").onclick=()=>{forceSave=true;box.remove();$("save").click()};
+}
+let pinArm=null;
+$("pinReset").onclick=async()=>{
+  const b=$("pinReset");
+  if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="再按一次確認重設";clearTimeout(pinArm);pinArm=setTimeout(()=>{b.classList.remove("armed");b.textContent="重設密碼"},3500);return}
+  try{await api("admin",{password:PW,action:"resetpin",id:edId});HASPIN[edId]=false;barFor("stu");renderStuList();toast(`${ALL[edId].name} 的密碼已清除，下次登島時會請他重新設定`)}catch(e){toast("重設失敗，請再試一次")}
+};
+function histSummary(d){
+  const q=d.quad||{},cells=QUAD.map(([k,t])=>`${t} ${(q[k]||[]).length}`).join("・");
+  const a=analyze(d);return `${d.place||"地點未填"}｜${cells}｜解方 ${(d.ideas||[]).length}｜預算 ${fmt(a.total)} 元`;
+}
+$("histBtn").onclick=async()=>{
+  if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}
+  const id=edId;$("edBody").innerHTML='<div class="none">讀取修改紀錄中…</div>';
+  try{
+    const {history}=await api("admin",{password:PW,action:"history",id});
+    if(edId!==id)return;
+    const cur=ALL[id];
+    let h=`<div class="fset"><h4>修改紀錄：${esc(cur.name)}</h4><div class="edit-hint">每一筆是「那次存檔之前」的內容。還原後，現在的內容也會留一筆紀錄，可以再還原回來。</div>
+      <div class="hist"><div class="hi"><div class="hh"><b>目前</b><span class="who-tag ${cur.updatedBy==="student"?"stu":""}">${cur.updatedBy==="student"?"同學":"老師"} ${tfmt(cur.updatedAt)}</span><span class="hs">${esc(histSummary(cur))}</span></div></div>`;
+    if(!history.length)h+='<div class="none">還沒有修改紀錄。</div>';
+    history.forEach(x=>{const d=x.data;
+      h+=`<div class="hi"><div class="hh"><b>${tfmt(x.at)}</b><span class="who-tag ${x.by==="student"?"stu":""}">${x.by==="student"?"同學存檔前":"老師存檔前"}</span><span class="hs">${esc(histSummary(d))}</span><button class="btn" data-restore="${x.at}">還原成這個版本</button></div>
+      <details><summary>看內容</summary>${QUAD.map(([k,t])=>`<b>${t}</b><ul>${((d.quad||{})[k]||[]).map(v=>`<li>${esc(v)}</li>`).join("")||"<li>（空白）</li>"}</ul>`).join("")}<b>解方</b><ul>${(d.ideas||[]).map(v=>`<li>${esc(v)}</li>`).join("")||"<li>（空白）</li>"}</ul></details></div>`;});
+    h+=`</div><div><button class="btn" id="histBack">回到編輯</button></div></div>`;
+    $("edBody").innerHTML=h;
+    $("histBack").onclick=()=>openEditor(id);
+    $("edBody").querySelectorAll("[data-restore]").forEach(b=>{let t=null;b.onclick=async()=>{
+      if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="再按一次確認還原";clearTimeout(t);t=setTimeout(()=>{b.classList.remove("armed");b.textContent="還原成這個版本"},3500);return}
+      try{const d=await api("admin",{password:PW,action:"restore",id,at:+b.dataset.restore});ALL[id]=d.student;toast("已還原");openEditor(id);renderStuList()}catch(e){toast("還原失敗，請再試一次")}}});
+  }catch(e){$("edBody").innerHTML='<div class="none">讀不到修改紀錄，請再試一次。</div>'}
 };
 let delArm=null;
 $("delStu").onclick=async()=>{
@@ -791,7 +987,7 @@ $("delStu").onclick=async()=>{
   if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="再按一次確認刪除";clearTimeout(delArm);delArm=setTimeout(()=>{b.classList.remove("armed");b.textContent="刪除"},3500);return}
   try{const nm=ALL[edId]?.name;await api("admin",{password:PW,action:"delete",id:edId});delete ALL[edId];setDirty(false);edId=null;$("edBody").innerHTML=`<div class="none">已刪除 ${esc(nm||"")}。</div>`;barFor(null);renderStuList()}catch(e){toast("刪除失敗，請再試一次")}
 };
-$("preview").onclick=()=>{if(edDirty){toast("先儲存，再預覽");return}const id=edId;$("admin").hidden=true;if(current)removeMyHouse();previewing=true;STUDENTS={[id]:ALL[id]};login(id,false);toast("預覽中：按「離開島屋」結束")};
+$("preview").onclick=()=>{if(edDirty){toast("先儲存，再預覽");return}const id=edId;$("admin").hidden=true;if(current)removeMyHouse();previewing=true;draft=null;sDirty=false;STUDENTS={[id]:ALL[id]};login(id,false);toast("預覽中：按「離開島屋」結束")};
 
 initScene();landingView();applyCfg();initData();
 // 備用入口：網址最後加上 #teacher 會直接打開老師登入
