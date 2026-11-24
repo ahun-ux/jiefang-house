@@ -162,8 +162,11 @@ label.f textarea{min-height:120px;line-height:1.6}
 .tabs button.edit.on{color:var(--accent);box-shadow:0 -2px 0 var(--accent) inset}
 .tabs button .udot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn);margin-left:4px;vertical-align:2px}
 .pb .fset{background:#fff}
-.savebar{position:sticky;bottom:-24px;margin:0 -20px -24px;padding:12px 20px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
-.savebar .st{font-size:13px;color:var(--muted);margin-right:auto}
+.savebar{position:sticky;bottom:-24px;margin:0 -20px -24px;padding:12px 170px 12px 20px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.savebar .st{font-size:13px;color:var(--muted)}
+.savebar .go.sm{padding:10px 28px;font-size:16px}
+.edit-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.edit-top .edit-hint{flex:1;min-width:200px}
 .savebar .st.dirty{color:var(--warn);font-weight:700}
 .go.sm{padding:8px 20px;font-size:15px;box-shadow:0 3px 0 #d9603f}
 .edit-hint{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:8px 12px}
@@ -187,6 +190,34 @@ label.f textarea{min-height:120px;line-height:1.6}
 .hist .hs{font-size:13px;color:var(--muted);margin-right:auto}
 .hist details{margin-top:6px;font-size:13.5px}
 .hist details ul{margin:4px 0;padding-left:1.2em}
+.qsec{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.qsec>.qh{display:flex;align-items:center;gap:10px}
+.qsec>.qh .qn{font-family:var(--display);font-size:22px;color:var(--accent);line-height:1}
+.qsec>.qh b{font-size:16px;color:var(--deep);flex:1}
+.qsec>.qh .ok{font-size:12px;font-weight:700;color:var(--leaf);background:var(--leaf-soft);border-radius:999px;padding:1px 9px}
+.qsec>.qh .no{font-size:12px;color:var(--muted);background:var(--soft);border-radius:999px;padding:1px 9px}
+.qtext{margin:0;white-space:pre-wrap}
+.qempty{color:var(--muted);font-size:13.5px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.problem{font-size:16px;font-weight:700;color:var(--deep);background:var(--sun-soft);border-radius:12px;padding:10px 14px;margin:0}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.asset{border-radius:12px;background:var(--soft);padding:8px 12px}
+.asset b{font-family:var(--display);font-size:18px;color:var(--deep);margin-right:6px}
+.asset small{color:var(--muted)}
+.asset ul{margin:4px 0 0;padding-left:1.2em;font-size:14px}
+.runlist{display:grid;gap:8px}
+.runlist div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.runlist small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.risks{display:flex;flex-direction:column;gap:8px}
+.risk{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.risk div{background:#fff;padding:8px 12px}
+.risk small{display:block;font-size:12px;font-weight:700;color:var(--warn)}
+.risk div+div small{color:var(--leaf)}
+.re{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdfd;display:flex;flex-direction:column;gap:8px}
+.re-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--deep);font-size:14px}
+.chips-hint{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted)}
+.chips-hint span{background:var(--soft);border-radius:999px;padding:2px 10px}
+.fset h4 .qn{font-family:var(--display);color:var(--accent);font-size:20px;margin-right:6px}
+@media (max-width:520px){.risk{grid-template-columns:1fr}}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
@@ -194,6 +225,8 @@ label.f textarea{min-height:120px;line-height:1.6}
   .brand h1{font-size:26px}
   .panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:64%;border-radius:22px}
   .panel.wide{width:auto;height:88%}
+  .savebar{padding-right:140px;gap:8px}
+  .savebar .go.sm{padding:9px 22px}
   .gate{bottom:72px}
   .adm{grid-template-columns:1fr;grid-template-rows:200px 1fr}
   .adm-side{border-right:none;border-bottom:1px solid var(--line)}
@@ -234,8 +267,7 @@ label.f textarea{min-height:120px;line-height:1.6}
     <div class="stars"><span>島屋完成度</span><b id="pStars"></b><span id="pStarsTxt"></span></div>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="home" class="on">我的島屋</button>
-      <button role="tab" data-tab="quad">盤點的問題</button>
-      <button role="tab" data-tab="sol">解方與預算</button>
+      <button role="tab" data-tab="work">我的作業</button>
       <button role="tab" data-tab="edit" class="edit">填寫作業</button>
     </div>
   </div>
@@ -286,7 +318,17 @@ let toastT;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;c
 
 const CFG_DEFAULT={title:"解方島",sub:"地方創生規劃與應用",welcome:"歡迎登島！",welcomeSub:"輸入你的名字，找到你的島屋。",hint:"只會看到你自己的盤點、解方和預算",notFound:"島上找不到這個名字。檢查一下有沒有打錯字，或問問老師。",notice:""};
 const QUAD=[["num","數字","發生了什麼？"],["itv","訪談","為什麼？"],["obs","觀察","現場長什麼樣？"],["beh","行為","他們實際怎麼選擇？"]];
-const STEP_INFO=[["選定我的地方","地基"],["盤點填滿兩格以上","牆壁"],["四象限四格都有內容","屋頂"],["提出解方","插上旗子"],["預算核算全部正確","點亮燈火"]];
+const ASSETS=[["ren","人","人才、社團、志工"],["wen","文","歷史、信仰、節慶、技藝"],["di","地","地形、空間、景觀"],["chan","產","農漁產品、店家、手藝"],["jing","景","風景、建築、打卡點"]];
+const STEP_INFO=[
+  ["01","為什麼選這個地方？","地基","寫下地方和選它的理由"],
+  ["02","這個地方長什麼樣子？","牆壁","數字、觀察各至少一筆"],
+  ["03","看到的問題是什麼？","門窗","一句話寫出問題，加上訪談或行為當證據"],
+  ["04","這裡有什麼可以用？","屋頂","人文地產景至少找出 2 類"],
+  ["05","所以，你想做什麼？","插上旗子","至少一個解方"],
+  ["06","這件事怎麼活下去？","院子和菜園","誰來做、錢從哪來、怎麼持續，加上算對的預算表"],
+  ["07","它為什麼可能失敗？","點亮燈火","至少 2 組失敗原因與因應方式"]];
+const NSTEP=STEP_INFO.length;
+const RISK_HINTS=["沒人參與","沒錢","沒人接手","居民反對","季節或天候","法規或場地"];
 
 let STUDENTS={};   // 同學模式：只有自己的資料
 let ALL={};        // 老師後台：全部同學
@@ -296,8 +338,9 @@ let PW="",previewing=false;
 
 /* ---------- analysis ---------- */
 function analyze(rec){
-  const q=rec.quad||{};
-  const cells=QUAD.filter(([k])=>(q[k]||[]).length).length;
+  const q=rec.quad||{},A=rec.assets||{},run=rec.run||{};
+  const has=k=>(q[k]||[]).length>0;
+  const cells=QUAD.filter(([k])=>has(k)).length;
   const tables=(rec.tables||[]).map(t=>{
     const rows=(t.rows||[]).map(r=>{
       const vals=[r.unit,r.qty,r.times].map(num).filter(v=>v!=null);
@@ -309,25 +352,39 @@ function analyze(rec){
     const stated=num(t.total);
     return {title:t.title||"",rows,sum,stated,shown:stated??sum,badRows:rows.filter(r=>r.bad||r.missing),totalOff:stated!=null&&stated!==sum,noTotal:stated==null};
   });
+  const place=(rec.place||"").trim(),why=(rec.why||"").trim(),problem=(rec.problem||"").trim();
   const hasP=(rec.ideas||[]).length>0;
-  const budgetOk=hasP&&tables.length>0&&tables.every(t=>!t.badRows.length&&!t.totalOff&&!t.noTotal);
-  const steps=[!!(rec.place||"").trim(),cells>=2,cells===4,hasP,budgetOk];
+  const assetCats=ASSETS.filter(([k])=>(A[k]||[]).length).length;
+  const runMissing=[["who","誰來做"],["money","錢從哪裡來"],["last","一年後還在嗎"]].filter(([k])=>!(run[k]||"").trim());
+  const budgetOk=tables.length>0&&tables.every(t=>!t.badRows.length&&!t.totalOff&&!t.noTotal);
+  const allRisks=(rec.risks||[]).filter(x=>(x.risk||"").trim()||(x.plan||"").trim());
+  const risks=allRisks.filter(x=>(x.risk||"").trim()&&(x.plan||"").trim());
+  const steps=[!!place&&!!why,has("num")&&has("obs"),!!problem&&(has("itv")||has("beh")),assetCats>=2,hasP,!runMissing.length&&budgetOk,risks.length>=2];
   const total=tables.reduce((a,t)=>a+t.shown,0);
   const todo=[];
-  if(!steps[0])todo.push(["先選定你要盤點的地方",""]);
-  QUAD.forEach(([k,t,s])=>{if(!(q[k]||[]).length)todo.push([`補上「${t}」格：${s}`,""])});
-  if(!hasP)todo.push(["根據盤點，提出一個解方",""]);
-  else if(!tables.length)todo.push(["幫解方列出預算表",""]);
+  if(!place)todo.push(["01 寫下你選的地方",""]);
+  if(!why)todo.push(["01 寫下為什麼選這個地方",""]);
+  if(!has("num"))todo.push(["02 補上「數字」：發生了什麼？",""]);
+  if(!has("obs"))todo.push(["02 補上「觀察」：現場長什麼樣？",""]);
+  if(!problem)todo.push(["03 用一句話寫出你看到的問題",""]);
+  if(!has("itv"))todo.push(["03 補上「訪談」：為什麼？",""]);
+  if(!has("beh"))todo.push(["03 補上「行為」：他們實際怎麼選擇？",""]);
+  if(assetCats<2)todo.push([`04 找出這裡可以用的資源（人文地產景，至少 2 類，目前 ${assetCats} 類）`,""]);
+  if(!hasP)todo.push(["05 根據盤點，提出一個解方",""]);
+  runMissing.forEach(([k,t])=>todo.push([`06 寫下「${t}」`,""]));
+  if(!tables.length)todo.push(["06 列出預算表",""]);
   tables.forEach(t=>{
     const pre=tables.length>1&&t.title?`（${t.title}）`:"";
     t.rows.forEach(r=>{
-      if(r.missing)todo.push([`${pre}「${r.item}」的小計還沒填`,"fix"]);
-      else if(r.bad)todo.push([`${pre}重算「${r.item}」：單價 × 數量 × 次數 = ${fmt(r.calc)}，表上寫 ${fmt(r.subN)}`,"fix"]);
+      if(r.missing)todo.push([`06 ${pre}「${r.item}」的小計還沒填`,"fix"]);
+      else if(r.bad)todo.push([`06 ${pre}重算「${r.item}」：單價 × 數量 × 次數 = ${fmt(r.calc)}，表上寫 ${fmt(r.subN)}`,"fix"]);
     });
-    if(t.noTotal)todo.push([`${pre}填上預算合計（各項加起來是 ${fmt(t.sum)} 元）`,"fix"]);
-    else if(t.totalOff)todo.push([`${pre}合計寫 ${fmt(t.stated)} 元，但各項小計加起來是 ${fmt(t.sum)} 元`,"fix"]);
+    if(t.noTotal)todo.push([`06 ${pre}填上預算合計（各項加起來是 ${fmt(t.sum)} 元）`,"fix"]);
+    else if(t.totalOff)todo.push([`06 ${pre}合計寫 ${fmt(t.stated)} 元，但各項小計加起來是 ${fmt(t.sum)} 元`,"fix"]);
   });
-  return {cells,tables,hasP,budgetOk,steps,done:steps.filter(Boolean).length,total,todo};
+  allRisks.filter(x=>!(x.risk||"").trim()||!(x.plan||"").trim()).forEach(x=>todo.push([(x.risk||"").trim()?`07 「${x.risk.trim().slice(0,20)}」還沒寫因應方式`:"07 有一組因應方式還沒寫對應的失敗原因","fix"]));
+  if(risks.length<2)todo.push([`07 想出可能失敗的原因和因應方式（至少 2 組，目前 ${risks.length} 組）`,""]);
+  return {cells,tables,hasP,budgetOk,assetCats,risks,steps,done:steps.filter(Boolean).length,total,todo};
 }
 
 /* ---------- 3D island ---------- */
@@ -481,35 +538,48 @@ function buildDecor(){
 /* my house, built from progress */
 function buildMyHouse(a){
   const g=new T.Group();
-  const st=a.steps;
-  // glowing ring
+  const st=a.steps,lit=st[6];
   const ring=mesh(new T.RingGeometry(1.9,2.3,24),"#ffc552",0,.03,0,{emissive:"#ffb02e",emissiveIntensity:.8,side:T.DoubleSide});
   ring.rotation.x=-Math.PI/2;g.add(ring);
   g.userData.tick=t=>{ring.material.emissiveIntensity=.5+Math.sin(t*3)*.4};
-  // sign
   const sign=new T.Group();sign.add(mesh(new T.BoxGeometry(.08,1,.08),"#8b6a46",0,.5,0));sign.add(mesh(new T.BoxGeometry(.8,.45,.06),"#fff6dc",0,1,0));
   sign.position.set(1.5,0,1.5);g.add(sign);
+  // 01 地基
   if(st[0])g.add(mesh(new T.BoxGeometry(2.6,.28,2.4),"#c9c2b4",0,.14,0));
   else{for(let i=0;i<10;i++){const u=i/10*6.28;g.add(mesh(new T.BoxGeometry(.25,.18,.25),"#b9b1a3",Math.sin(u)*1.2,.09,Math.cos(u)*1.2))}}
-  if(st[1]){
-    g.add(mesh(new T.BoxGeometry(2.1,1.5,1.9),"#fff2df",0,1.03,0));
-    g.add(mesh(new T.BoxGeometry(.45,.75,.05),"#8a5d3b",0,.66,.96));
-    const lit=st[4];
-    [-.62,.62].forEach(x=>g.add(mesh(new T.BoxGeometry(.38,.38,.05),lit?"#ffe18a":"#7fb6c9",x,1.15,.96,lit?{emissive:"#ffc23d",emissiveIntensity:1}:undefined)));
-    if(lit){const pl=new T.PointLight("#ffcf6b",1.2,7);pl.position.set(0,1.4,1.6);g.add(pl)}
-  }else if(st[0]){
-    // scaffolding
+  // 02 牆壁（還沒有就是鷹架）
+  if(st[1])g.add(mesh(new T.BoxGeometry(2.1,1.5,1.9),"#fff2df",0,1.03,0));
+  else if(st[0]){
     [[-1,-.9],[1,-.9],[-1,.9],[1,.9]].forEach(([x,z])=>g.add(mesh(new T.BoxGeometry(.08,1.6,.08),"#d39a52",x,1.08,z)));
     g.add(mesh(new T.BoxGeometry(2.1,.08,.08),"#d39a52",0,1.6,.9));
   }
-  if(st[2]){const roof=mesh(new T.ConeGeometry(1.75,1.2,4),"#ff7f5c",0,2.38,0);roof.rotation.y=Math.PI/4;g.add(roof);g.add(mesh(new T.BoxGeometry(.28,.6,.28),"#c45a3e",.6,2.6,-.3))}
-  if(st[3]){
+  // 03 門窗；07 完成時窗戶亮燈
+  if(st[1]&&st[2]){
+    g.add(mesh(new T.BoxGeometry(.45,.75,.05),"#8a5d3b",0,.66,.96));
+    [-.62,.62].forEach(x=>g.add(mesh(new T.BoxGeometry(.38,.38,.05),lit?"#ffe18a":"#7fb6c9",x,1.15,.96,lit?{emissive:"#ffc23d",emissiveIntensity:1}:undefined)));
+    [-.55,.55].forEach(z=>g.add(mesh(new T.BoxGeometry(.05,.38,.38),lit?"#ffe18a":"#7fb6c9",1.06,1.15,z,lit?{emissive:"#ffc23d",emissiveIntensity:1}:undefined)));
+  }
+  // 04 屋頂
+  if(st[3]){const roof=mesh(new T.ConeGeometry(1.75,1.2,4),"#ff7f5c",0,2.38,0);roof.rotation.y=Math.PI/4;g.add(roof);g.add(mesh(new T.BoxGeometry(.28,.6,.28),"#c45a3e",.6,2.6,-.3))}
+  // 05 旗子
+  if(st[4]){
     const fp=new T.Group();fp.add(mesh(new T.CylinderGeometry(.04,.04,2.6,5),"#ffffff",0,1.3,0));
     const flag=new T.Mesh(new T.PlaneGeometry(1,.6,6,1),mat("#ff7f5c",{side:T.DoubleSide}));flag.position.set(.5,2.3,0);fp.add(flag);
     const fb=Float32Array.from(flag.geometry.attributes.position.array);
     const prev=g.userData.tick;g.userData.tick=t=>{prev(t);const p=flag.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=fb[i*3];p.setZ(i,Math.sin(t*5+x*4)*.12*(x+.5))}p.needsUpdate=true};
     fp.position.set(-1.5,0,1.2);g.add(fp);
+  }
+  // 06 院子和菜園：籬笆、樹、菜畦
+  if(st[5]){
+    for(let i=0;i<7;i++){g.add(mesh(new T.BoxGeometry(.07,.42,.07),"#f3e3c3",-1.5+i*.5,.21,-1.75))}
+    g.add(mesh(new T.BoxGeometry(3,.06,.05),"#f3e3c3",0,.32,-1.75));
     const t1=new T.Group();t1.add(mesh(new T.CylinderGeometry(.08,.1,.6,5),"#9a7048",0,.3,0));t1.add(mesh(jitter(new T.IcosahedronGeometry(.5,0),.1),"#5daa5f",0,.9,0));t1.position.set(1.6,0,-1);g.add(t1);
+    [-.9,-.4].forEach(z=>{g.add(mesh(new T.BoxGeometry(.5,.12,.32),"#8a6440",-1.75,.06,z));for(let k=0;k<2;k++)g.add(mesh(new T.IcosahedronGeometry(.11,0),"#6cc04a",-1.9+k*.3,.2,z))});
+  }
+  // 07 燈火
+  if(lit){
+    const pl=new T.PointLight("#ffcf6b",1.2,7);pl.position.set(0,1.4,1.6);g.add(pl);
+    [-1.2,1.2].forEach(x=>{g.add(mesh(new T.CylinderGeometry(.03,.03,.9,5),"#5b4a3a",x,.45,1.5));g.add(mesh(new T.SphereGeometry(.12,6,4),"#ffe18a",x,.95,1.5,{emissive:"#ffc23d",emissiveIntensity:1}))});
   }
   return g;
 }
@@ -589,12 +659,95 @@ function tick(){
   p.needsUpdate=true;water.geometry.computeVertexNormals();
   anim.forEach(f=>f(t));
   if(myHouse&&myHouse.userData.tick)myHouse.userData.tick(t);
-  if(myHouse&&current&&analyze(STUDENTS[current]||{}).budgetOk){fwTimer-=dt;if(fwTimer<=0){fwTimer=3.2;const q=myPlot.pos.clone();q.y+=7;q.x+=(R()-.5)*4;firework(q,["#ffc552","#ff7f5c","#5cc1c4"][(R()*3)|0])}}
+  if(myHouse&&current&&analyze(STUDENTS[current]||{}).steps[6]){fwTimer-=dt;if(fwTimer<=0){fwTimer=3.2;const q=myPlot.pos.clone();q.y+=7;q.x+=(R()-.5)*4;firework(q,["#ffc552","#ff7f5c","#5cc1c4"][(R()*3)|0])}}
   stepFireworks(dt);
   if(myHouse&&current){const v=myPlot.pos.clone();v.y+=4.2;v.project(camera);
     if(v.z<1){tagEl.hidden=false;tagEl.style.transform=`translate(${(v.x*.5+.5)*innerWidth}px,${(-v.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`}else tagEl.hidden=true}
   else tagEl.hidden=true;
   renderer.render(scene,camera);
+}
+
+/* ---------- 作業檢視（學生的「我的作業」與老師預覽共用） ---------- */
+const lines=a=>(a||[]).join("\n");
+function cellHTML(rec,k){const [,t,sub]=QUAD.find(x=>x[0]===k);const arr=(rec.quad||{})[k]||[];
+  return `<div class="cell"><div class="ct"><b>${t}</b><small>${sub}</small><span>${arr.length} 筆</span></div>${arr.length?`<ol>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<div class="empty">還沒填。</div>`}</div>`}
+function textOr(t){return (t||"").trim()?`<p class="qtext">${esc(t)}</p>`:`<div class="qempty">還沒寫。</div>`}
+function budgetHTML(a){
+  if(!a.tables.length)return `<div class="qempty">還沒有預算表。</div>`;
+  let h=a.tables.length>1?`<div class="h3" style="margin:0">預算・合計 ${fmt(a.total)} 元</div>`:"";
+  a.tables.forEach(t=>{
+    h+=`<div class="tw">${t.title?`<div class="tt">${esc(t.title)}</div>`:""}<table><thead><tr><th>項目</th><th class="n">單價</th><th class="n">數量</th><th class="n">次數</th><th class="n">小計</th></tr></thead><tbody>${t.rows.map(r=>`<tr class="${r.bad||r.missing?"bad":""}"><td>${esc(r.item)}${r.bad?`<span class="fixnote">算算看：應為 ${fmt(r.calc)}</span>`:r.missing?`<span class="fixnote">小計還沒填</span>`:""}</td><td class="n">${esc(r.unit)||"—"}</td><td class="n">${esc(r.qty)||"—"}</td><td class="n">${esc(r.times)||"—"}</td><td class="n">${fmt(r.subN)}</td></tr>`).join("")}</tbody><tfoot><tr><td>合計${t.noTotal?"（自動加總）":""}</td><td></td><td></td><td></td><td class="n tot">${fmt(t.shown)}</td></tr></tfoot></table></div>`;
+    const b=[];
+    if(t.noTotal)b.push(`<span class="badge warn">合計欄空白，先幫你加總成 ${fmt(t.sum)} 元</span>`);
+    else if(t.totalOff)b.push(`<span class="badge warn">各項加起來是 ${fmt(t.sum)} 元，和合計 ${fmt(t.stated)} 元不同</span>`);
+    if(t.badRows.length)b.push(`<span class="badge warn">有 ${t.badRows.length} 項要重算（紅色列）</span>`);
+    if(!b.length)b.push(`<span class="badge ok">每一項都算對了</span>`);
+    h+=`<div class="chk">${b.join("")}</div>`;
+  });
+  return h;
+}
+function workView(rec,a){
+  const sec=(i,inner)=>{const [n,t]=STEP_INFO[i];return `<section class="qsec"><div class="qh"><span class="qn">${n}</span><b>${t}</b>${a.steps[i]?'<span class="ok">完成</span>':'<span class="no">未完成</span>'}</div>${inner}</section>`};
+  const A=rec.assets||{},run=rec.run||{};
+  const risks=(rec.risks||[]).filter(x=>(x.risk||"").trim()||(x.plan||"").trim());
+  return [
+    sec(0,`<div class="runlist"><div><small>我的地方</small>${esc(rec.place||"還沒寫")}</div></div>${textOr(rec.why)}`),
+    sec(1,`<div class="quad">${cellHTML(rec,"num")}${cellHTML(rec,"obs")}</div>`),
+    sec(2,`${(rec.problem||"").trim()?`<p class="problem">${esc(rec.problem)}</p>`:`<div class="qempty">還沒用一句話寫出問題。</div>`}<div class="quad">${cellHTML(rec,"itv")}${cellHTML(rec,"beh")}</div>`),
+    sec(3,`<div class="assets">${ASSETS.map(([k,t,sub])=>`<div class="asset"><b>${t}</b><small>${sub}</small>${(A[k]||[]).length?`<ul>${A[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="qempty" style="margin-top:4px">還沒寫</div>`}</div>`).join("")}</div>`),
+    sec(4,a.hasP?`<ul class="ideas">${rec.ideas.map((x,i)=>`<li><span>${i+1}</span><div>${esc(x)}</div></li>`).join("")}</ul>`:`<div class="qempty">還沒提出解方。</div>`),
+    sec(5,`<div class="runlist">${[["who","誰來做？"],["money","錢從哪裡來？"],["last","一年後還在嗎？要靠什麼持續下去？"]].map(([k,t])=>`<div><small>${t}</small>${(run[k]||"").trim()?esc(run[k]):'<span style="color:var(--muted)">還沒寫</span>'}</div>`).join("")}</div>${budgetHTML(a)}`),
+    sec(6,risks.length?`<div class="risks">${risks.map(x=>`<div class="risk"><div><small>可能失敗的原因</small>${esc(x.risk)||"—"}</div><div><small>我的因應方式</small>${esc(x.plan)||"—"}</div></div>`).join("")}</div>`:`<div class="qempty">還沒寫。</div>`)
+  ].join("");
+}
+/* ---------- 作業表單（學生「填寫作業」與老師後台共用） ---------- */
+function normWork(o){
+  o.quad=o.quad||{};QUAD.forEach(([k])=>o.quad[k]=o.quad[k]||[]);
+  o.assets=o.assets||{};ASSETS.forEach(([k])=>o.assets[k]=o.assets[k]||[]);
+  o.run=Object.assign({who:"",money:"",last:""},o.run||{});
+  o.risks=o.risks||[];o.ideas=o.ideas||[];o.tables=o.tables||[];o.place=o.place||"";o.why=o.why||"";o.problem=o.problem||"";
+  return o;
+}
+function workForm(o,p){
+  const qf=k=>{const [,t,sub]=QUAD.find(x=>x[0]===k);return field(`${t}・${sub}`,p+"quad."+k,lines(o.quad[k]),{area:true,hint:"一行一筆"})};
+  const h4=(i)=>{const [n,t]=STEP_INFO[i];return `<h4><span class="qn">${n}</span>${t}</h4>`};
+  return `
+  <div class="fset">${h4(0)}${field("我的地方",p+"place",o.place,{ph:"例如：西衛"})}${field("為什麼選這裡？",p+"why",o.why,{area:true,ph:"例如：這是我從小長大的地方，最近發現麵線廠一家一家關門……"})}</div>
+  <div class="fset">${h4(1)}<div class="frow">${qf("num")}${qf("obs")}</div></div>
+  <div class="fset">${h4(2)}${field("用一句話說出問題",p+"problem",o.problem,{area:true,ph:"例如：西衛麵線還在做，但只剩少數老師傅，年輕人沒有接手。"})}<div class="frow">${qf("itv")}${qf("beh")}</div></div>
+  <div class="fset">${h4(3)}<div class="edit-hint">從「人、文、地、產、景」找出這裡已經有的東西，一行一筆，至少 2 類。</div><div class="frow">${ASSETS.map(([k,t,sub])=>field(`${t}・${sub}`,p+"assets."+k,lines(o.assets[k]),{area:true})).join("")}</div></div>
+  <div class="fset">${h4(4)}${field("我提出的解方",p+"ideas",lines(o.ideas),{area:true,hint:"一行一個"})}</div>
+  <div class="fset">${h4(5)}<div class="frow">${field("誰來做？",p+"run.who",o.run.who,{area:true,ph:"主要負責的人或團體"})}${field("錢從哪裡來？",p+"run.money",o.run.money,{area:true,ph:"補助、收費、販售、捐款……"})}${field("一年後還在嗎？",p+"run.last",o.run.last,{area:true,ph:"要靠什麼持續下去？"})}</div>
+    <div class="edit-hint">預算表：填「單價、數量、次數」，右邊會自動幫你核算；紅字代表小計和算出來的不一樣。</div><div id="${p}BEd" style="display:flex;flex-direction:column;gap:10px"></div><div><button class="btn" id="${p}AddTbl">＋ 新增一張預算表</button></div></div>
+  <div class="fset">${h4(6)}<div class="edit-hint">每一組都要寫「可能失敗的原因」和「我的因應方式」，至少 2 組。</div><div class="chips-hint">可以從這些方向想：${RISK_HINTS.map(x=>`<span>${x}</span>`).join("")}</div><div id="${p}REd" class="risks"></div><div><button class="btn" id="${p}AddRisk">＋ 再想一組</button></div></div>`;
+}
+function bindWork(root,o,p,mark){
+  root.querySelectorAll("[data-k]").forEach(el=>{
+    const k=el.dataset.k;if(!k.startsWith(p))return;const key=k.slice(p.length);
+    el.addEventListener("input",()=>{
+      const arr=()=>el.value.split("\n").map(x=>x.trim()).filter(Boolean);
+      if(key.startsWith("quad."))o.quad[key.slice(5)]=arr();
+      else if(key.startsWith("assets."))o.assets[key.slice(7)]=arr();
+      else if(key.startsWith("run."))o.run[key.slice(4)]=el.value;
+      else if(key==="ideas")o.ideas=arr();
+      else o[key]=el.value;
+      mark();
+    });
+  });
+  $(p+"AddTbl").onclick=()=>{o.tables.push({title:o.tables.length?"方案"+(o.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd($(p+"BEd"),o,mark,p);mark()};
+  $(p+"AddRisk").onclick=()=>{o.risks.push({risk:"",plan:""});renderRiskEd($(p+"REd"),o,mark,p);mark()};
+  renderBudgetEd($(p+"BEd"),o,mark,p);
+  renderRiskEd($(p+"REd"),o,mark,p);
+}
+function renderRiskEd(box,o,mark,p){
+  while(o.risks.length<2)o.risks.push({risk:"",plan:""});
+  box.innerHTML=o.risks.map((x,i)=>`<div class="re" data-i="${i}"><div class="re-head"><span>第 ${i+1} 組</span>${o.risks.length>2?`<button class="x" data-delrisk="${i}" aria-label="刪除這一組">✕</button>`:""}</div>
+    <div class="frow"><label class="f" for="${p}rk${i}">可能失敗的原因<textarea id="${p}rk${i}" data-rk="risk" style="min-height:70px">${esc(x.risk)}</textarea></label>
+    <label class="f" for="${p}rp${i}">我的因應方式<textarea id="${p}rp${i}" data-rk="plan" style="min-height:70px">${esc(x.plan)}</textarea></label></div></div>`).join("");
+  box.querySelectorAll(".re").forEach(el=>{const r=o.risks[+el.dataset.i];
+    el.querySelectorAll("[data-rk]").forEach(t=>t.oninput=()=>{r[t.dataset.rk]=t.value;mark()});
+    const d=el.querySelector("[data-delrisk]");if(d)d.onclick=()=>{o.risks.splice(+d.dataset.delrisk,1);renderRiskEd(box,o,mark,p);mark()};
+  });
 }
 
 /* ---------- student panel ---------- */
@@ -606,8 +759,8 @@ function renderPanel(){
   const a=analyze(rec);
   $("pPlace").textContent=rec.place||"還沒選定地方";
   $("pName").textContent=rec.name;
-  $("pStars").innerHTML="★".repeat(a.done)+"<i>"+"★".repeat(5-a.done)+"</i>";
-  $("pStarsTxt").textContent=`${a.done} / 5`;
+  $("pStars").innerHTML="★".repeat(a.done)+"<i>"+"★".repeat(NSTEP-a.done)+"</i>";
+  $("pStarsTxt").textContent=`${a.done} / ${NSTEP}`;
   tagEl.innerHTML=`${esc(rec.name)}的島屋<small>${esc(rec.place||"")}</small>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   $("panel").classList.toggle("wide",tab==="edit");applyOffset();
@@ -617,27 +770,12 @@ function renderPanel(){
   if(tab==="home"){
     if(CFG.notice)h+=`<div class="notice"><b>老師的公告</b>${esc(CFG.notice)}</div>`;
     if(rec.note)h+=`<div class="advice"><b>老師給你的話</b><p>${esc(rec.note)}</p></div>`;
-    h+=`<div><div class="h3">島屋怎麼蓋起來</div><ol class="steps">${STEP_INFO.map(([t,piece],i)=>`<li class="${a.steps[i]?"done":""}"><span class="ck">${a.steps[i]?"✓":i+1}</span><span>${t}<small>完成就會${piece}</small></span></li>`).join("")}</ol></div>`;
+    h+=`<div><div class="h3">島屋怎麼蓋起來</div><ol class="steps">${STEP_INFO.map(([n,t,piece,cond],i)=>`<li class="${a.steps[i]?"done":""}"><span class="ck">${a.steps[i]?"✓":n}</span><span>${n}｜${t}<small>${cond}・完成就會${piece}</small></span></li>`).join("")}</ol></div>`;
     h+=`<div><div class="h3">接下來的任務</div>${a.todo.length?`<ul class="todo">${a.todo.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>${previewing?"":`<div class="todo-go"><button class="go sm" data-goedit="1">去填寫作業</button></div>`}`:`<div class="none">任務全部完成，島屋燈火通明！</div>`}</div>`;
     if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
-  }else if(tab==="quad"){
-    h+=`<div class="quad">${QUAD.map(([k,t,s])=>{const arr=(rec.quad||{})[k]||[];return `<div class="cell"><div class="ct"><b>${t}</b><small>${s}</small><span>${arr.length} 筆</span></div>${arr.length?`<ol>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<div class="empty">還沒填。空下來的格子，就是接下來幾週的功課。</div>`}</div>`}).join("")}</div>`;
-    if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
   }else{
-    h+=`<div><div class="h3">我提出的解方</div>${a.hasP?`<ul class="ideas">${rec.ideas.map((x,i)=>`<li><span>${i+1}</span><div>${esc(x)}</div></li>`).join("")}</ul>`:`<div class="none">還沒提出解方。從盤點裡最有把握的一格出發，想一個能回應它的做法。</div>`}</div>`;
-    if(a.tables.length){
-      h+=`<div><div class="h3">所需預算${a.tables.length>1?`<span style="font-weight:500;color:var(--muted)">・合計 ${fmt(a.total)} 元</span>`:""}</div>`;
-      a.tables.forEach(t=>{
-        h+=`<div class="tw">${t.title?`<div class="tt">${esc(t.title)}</div>`:""}<table><thead><tr><th>項目</th><th class="n">單價</th><th class="n">數量</th><th class="n">次數</th><th class="n">小計</th></tr></thead><tbody>${t.rows.map(r=>`<tr class="${r.bad||r.missing?"bad":""}"><td>${esc(r.item)}${r.bad?`<span class="fixnote">算算看：應為 ${fmt(r.calc)}</span>`:r.missing?`<span class="fixnote">小計還沒填</span>`:""}</td><td class="n">${esc(r.unit)||"—"}</td><td class="n">${esc(r.qty)||"—"}</td><td class="n">${esc(r.times)||"—"}</td><td class="n">${fmt(r.subN)}</td></tr>`).join("")}</tbody><tfoot><tr><td>合計${t.noTotal?"（自動加總）":""}</td><td></td><td></td><td></td><td class="n tot">${fmt(t.shown)}</td></tr></tfoot></table></div>`;
-        const b=[];
-        if(t.noTotal)b.push(`<span class="badge warn">合計欄空白，先幫你加總成 ${fmt(t.sum)} 元</span>`);
-        else if(t.totalOff)b.push(`<span class="badge warn">各項加起來是 ${fmt(t.sum)} 元，和合計 ${fmt(t.stated)} 元不同</span>`);
-        if(t.badRows.length)b.push(`<span class="badge warn">有 ${t.badRows.length} 項要重算（紅色列）</span>`);
-        if(!b.length)b.push(`<span class="badge ok">每一項都算對了</span>`);
-        h+=`<div class="chk">${b.join("")}</div>`;
-      });
-      h+=`</div>`;
-    }else if(a.hasP)h+=`<div class="none">提出解方後，再列出每一個項目的單價、數量與次數。</div>`;
+    if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
+    h+=workView(rec,a);
   }
   $("pBody").innerHTML=h;
   $("pBody").querySelectorAll("[data-goedit]").forEach(b=>b.onclick=()=>{tab="edit";renderPanel();$("pBody").scrollTop=0});
@@ -646,11 +784,10 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.datase
 
 function startDraft(){
   const rec=STUDENTS[current];
-  draft={place:rec.place||"",quad:clone(rec.quad||{}),ideas:clone(rec.ideas||[]),tables:clone(rec.tables||[])};
-  QUAD.forEach(([k])=>draft.quad[k]=draft.quad[k]||[]);
+  draft=normWork(clone({place:rec.place,why:rec.why,quad:rec.quad,problem:rec.problem,assets:rec.assets,ideas:rec.ideas,run:rec.run,tables:rec.tables,risks:rec.risks}));
   // 找回上次沒存的內容（例如不小心重新整理）
   try{const sv=JSON.parse(localStorage.getItem(draftKey())||"null");
-    if(sv&&sv.base===(rec.updatedAt||0)&&sv.draft){draft=sv.draft;sDirty=true;setTimeout(()=>toast("已幫你找回上次還沒儲存的內容"),300)}}catch(e){}
+    if(sv&&sv.base===(rec.updatedAt||0)&&sv.draft){draft=normWork(sv.draft);sDirty=true;setTimeout(()=>toast("已幫你找回上次還沒儲存的內容"),300)}}catch(e){}
 }
 function markS(){
   sDirty=true;
@@ -661,35 +798,23 @@ function markS(){
 function clearDraft(){sDirty=false;draft=null;try{localStorage.removeItem(draftKey())}catch(e){}}
 function renderEdit(){
   if(!draft)startDraft();
-  const rec=STUDENTS[current],lines=a=>(a||[]).join("\n");
+  const rec=STUDENTS[current];
   $("pBody").innerHTML=`
-  <div class="edit-hint">每一格一行寫一筆，寫完按最下面的「儲存」。島屋會跟著你的進度蓋起來。</div>
+  <div class="edit-top"><div class="edit-hint">照 01 到 07 回答，寫完按「儲存」（上面或最下面都可以）。每完成一題，島屋就會多蓋一部分。</div><button class="go sm" id="sSaveTop">儲存</button></div>
   ${rec.advice?`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`:""}
-  <div class="fset"><h4>我的地方</h4>${field("你要盤點的地方","s_place",draft.place,{ph:"例如：西衛"})}</div>
-  <div class="fset"><h4>四象限盤點 <small style="font-weight:400;color:var(--muted)">一行一筆</small></h4><div class="frow">
-    ${QUAD.map(([k,t,sub])=>field(`${t}・${sub}`,"s_quad."+k,lines(draft.quad[k]),{area:true})).join("")}</div></div>
-  <div class="fset"><h4>我提出的解方 <small style="font-weight:400;color:var(--muted)">一行一個</small></h4>${field("解方","s_ideas",lines(draft.ideas),{area:true})}</div>
-  <div class="fset"><h4>預算表</h4><div class="edit-hint">填「單價、數量、次數」，右邊會自動幫你核算；紅字代表小計和算出來的不一樣。</div><div id="sBEd" style="display:flex;flex-direction:column;gap:10px"></div><div><button class="btn" id="sAddTbl">＋ 新增一張預算表</button></div></div>
-  <div class="savebar"><span class="st ${sDirty?"dirty":""}" id="sSaveSt">${sDirty?"尚未儲存":rec.updatedAt?"已儲存":"還沒有修改"}</span><button class="btn" id="sCancel">放棄修改</button><button class="go sm" id="sSave">儲存</button></div>`;
-  $("pBody").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{
-    const k=el.dataset.k.slice(2);
-    if(k.startsWith("quad."))draft.quad[k.slice(5)]=el.value.split("\n").map(x=>x.trim()).filter(Boolean);
-    else if(k==="ideas")draft.ideas=el.value.split("\n").map(x=>x.trim()).filter(Boolean);
-    else draft[k]=el.value;
-    markS();
-  });
-  $("sAddTbl").onclick=()=>{draft.tables.push({title:draft.tables.length?"方案"+(draft.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd($("sBEd"),draft,markS,"s");markS()};
-  renderBudgetEd($("sBEd"),draft,markS,"s");
-  $("sSave").onclick=saveMine;
+  ${workForm(draft,"s_")}
+  <div class="savebar"><button class="go sm" id="sSave">儲存</button><button class="btn" id="sCancel">放棄修改</button><span class="st ${sDirty?"dirty":""}" id="sSaveSt">${sDirty?"尚未儲存":rec.updatedAt?"已儲存":"還沒有修改"}</span></div>`;
+  bindWork($("pBody"),draft,"s_",markS);
+  $("sSave").onclick=saveMine;$("sSaveTop").onclick=saveMine;
   let arm=null;
   $("sCancel").onclick=()=>{const b=$("sCancel");if(!sDirty)return;
     if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="再按一次確認放棄";clearTimeout(arm);arm=setTimeout(()=>{b.classList.remove("armed");b.textContent="放棄修改"},3000);return}
     clearDraft();renderPanel();toast("已放棄修改")};
 }
-const STEP_DONE_MSG=["地基打好了","牆壁蓋起來了","屋頂蓋好了","旗子插上了","燈火點亮了"];
+const STEP_DONE_MSG=["地基打好了","牆壁蓋起來了","門窗裝好了","屋頂蓋好了","旗子插上了","院子和菜園整理好了","燈火點亮了"];
 async function saveMine(){
   if(sSaving)return;if(!sDirty){toast("還沒有修改喔");return}
-  sSaving=true;$("sSave").disabled=true;$("sSaveSt").textContent="儲存中…";
+  sSaving=true;$("sSave").disabled=true;$("sSaveTop").disabled=true;$("sSaveSt").textContent="儲存中…";
   const before=analyze(STUDENTS[current]);
   try{
     const d=await api("save",{name:STUDENTS[current].name,pin:MYPIN,student:draft});
@@ -704,7 +829,7 @@ async function saveMine(){
     if(err.code==="pin_not_set"){openPinSet()}
     else if(err.code==="bad_pin"||err.code==="pin_required"||err.code==="locked"){toast("密碼失效了（可能老師幫你重設過），內容已先保留，請重新登島")}
     else toast("儲存失敗，請再按一次儲存");
-  }finally{sSaving=false;const b=$("sSave");if(b)b.disabled=false}
+  }finally{sSaving=false;["sSave","sSaveTop"].forEach(i=>{const b=$(i);if(b)b.disabled=false})}
 }
 
 async function api(route,body){
@@ -836,7 +961,7 @@ function renderStuList(){
   let h=`<button data-id="__cfg" class="${edId==="__cfg"?"on":""}"><span>網站文字與公告<small>登島畫面、所有人看到的公告</small></span></button><div class="sec">同學（${Object.keys(ALL).length}）</div>`;
   sortedIds().filter(id=>!q||norm(ALL[id].name).includes(q)||norm(ALL[id].place).includes(q)).forEach(id=>{
     const r=ALL[id],a=analyze(r);
-    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}${HASPIN[id]?"・已設密碼":""}${r.updatedBy==="student"?`<br><span class="upd">同學更新 ${tfmt(r.updatedAt)}</span>`:""}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(5-a.done)}</span></button>`;
+    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}${HASPIN[id]?"・已設密碼":""}${r.updatedBy==="student"?`<br><span class="upd">同學更新 ${tfmt(r.updatedAt)}</span>`:""}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(NSTEP-a.done)}</span></button>`;
   });
   if(edId===NEW_ID)h+=`<button class="on"><span>${esc(ed.name||"新同學")}<small>尚未儲存</small></span></button>`;
   $("slist").innerHTML=h;
@@ -846,13 +971,13 @@ function openEditor(id){
   if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}
   edId=id;setDirty(false);
   if(id==="__cfg"){ed={...CFG_DEFAULT,...CFG};renderCfgEditor()}
-  else{ed=clone(ALL[id]);edBase=ALL[id].updatedAt||0;ed.quad=ed.quad||{};QUAD.forEach(([k])=>ed.quad[k]=ed.quad[k]||[]);ed.ideas=ed.ideas||[];ed.tables=ed.tables||[];renderStuEditor()}
+  else{ed=normWork(clone(ALL[id]));edBase=ALL[id].updatedAt||0;renderStuEditor()}
   renderStuList();
 }
 $("addStu").onclick=()=>{
   if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}
   const maxO=Math.max(0,...Object.values(ALL).map(r=>r.order||0));
-  edId=NEW_ID;ed={order:maxO+1,name:"",place:"",quad:{num:[],itv:[],obs:[],beh:[]},advice:"",note:"",ideas:[],tables:[]};
+  edId=NEW_ID;ed=normWork({order:maxO+1,name:"",advice:"",note:""});
   renderStuEditor();setDirty(true);renderStuList();
 };
 $("discard").onclick=()=>{const id=edId;setDirty(false);if(id===NEW_ID){edId=null;$("edBody").innerHTML='<div class="none">已放棄新增。</div>';barFor(null);renderStuList()}else openEditor(id)};
@@ -877,27 +1002,13 @@ function renderCfgEditor(){
 }
 function renderStuEditor(){
   barFor("stu");
-  const lines=a=>(a||[]).join("\n");
   $("edBody").innerHTML=`
-  <div class="fset"><h4>基本資料</h4><div class="frow">${field("姓名","name",ed.name,{hint:"同學登島時要輸入的名字"})}${field("我的地方","place",ed.place)}</div></div>
-  <div class="fset"><h4>四象限盤點 <small style="font-weight:400;color:var(--muted)">一行一筆</small></h4><div class="frow">
-    ${QUAD.map(([k,t,s])=>field(`${t}・${s}`,"quad."+k,lines(ed.quad[k]),{area:true})).join("")}</div></div>
-  <div class="fset"><h4>老師的文字</h4>
-    ${field("老師的下一步建議","advice",ed.advice,{area:true})}
-    ${field("老師給你的話","note",ed.note,{area:true,hint:"選填，只有這位同學看得到",ph:"例如：預算表重算後，下週帶來給我看。"})}</div>
-  <div class="fset"><h4>解方 <small style="font-weight:400;color:var(--muted)">一行一個</small></h4>${field("提出的解方","ideas",lines(ed.ideas),{area:true})}</div>
-  <div class="fset"><h4>預算表</h4><div id="bEd" style="display:flex;flex-direction:column;gap:10px"></div><div><button class="btn" id="addTbl">＋ 新增一張預算表</button></div></div>`;
-  $("edBody").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{
-    const k=el.dataset.k;
-    if(k.startsWith("quad."))ed.quad[k.slice(5)]=el.value.split("\n").map(s=>s.trim()).filter(Boolean);
-    else if(k==="ideas")ed.ideas=el.value.split("\n").map(s=>s.trim()).filter(Boolean);
-    else ed[k]=el.value;
-    if(k==="name")$("edTitle").textContent=el.value||"新同學";
-    setDirty(true);
-  });
-  const tm=()=>setDirty(true);
-  $("addTbl").onclick=()=>{ed.tables.push({title:ed.tables.length?"方案"+(ed.tables.length+1):"",total:"",rows:[{item:"",unit:"",qty:"",times:"",sub:""}]});renderBudgetEd($("bEd"),ed,tm,"a");setDirty(true)};
-  renderBudgetEd($("bEd"),ed,tm,"a");
+  <div class="fset"><h4>基本資料與老師的文字</h4><div class="frow">${field("姓名","a_name",ed.name,{hint:"同學登島時要輸入的名字"})}</div>
+    ${field("老師的下一步建議","a_advice",ed.advice,{area:true})}
+    ${field("老師給你的話","a_note",ed.note,{area:true,hint:"選填，只有這位同學看得到",ph:"例如：預算表重算後，下週帶來給我看。"})}</div>
+  ${workForm(ed,"a_")}`;
+  bindWork($("edBody"),ed,"a_",()=>setDirty(true));
+  $("f_a_name").addEventListener("input",e=>$("edTitle").textContent=e.target.value||"新同學");
 }
 function rowCalc(r){const v=[r.unit,r.qty,r.times].map(num).filter(x=>x!=null);if(!v.length)return["",false];const c=v.reduce((a,b)=>a*b,1),s=num(r.sub);return[`= ${fmt(c)}`,s!=null&&s!==c]}
 function renderBudgetEd(box,tgt,mark,pre){
@@ -921,10 +1032,14 @@ function renderBudgetEd(box,tgt,mark,pre){
   });
 }
 function cleanRec(r){
-  return {order:r.order||0,name:(r.name||"").trim(),place:(r.place||"").trim(),
-    quad:Object.fromEntries(QUAD.map(([k])=>[k,(r.quad[k]||[]).filter(Boolean)])),
-    advice:(r.advice||"").trim(),note:(r.note||"").trim(),ideas:(r.ideas||[]).filter(Boolean),
-    tables:(r.tables||[]).map(t=>({title:(t.title||"").trim(),total:(t.total||"").trim(),rows:t.rows.filter(x=>Object.values(x).some(v=>String(v).trim())).map(x=>({item:(x.item||"").trim(),unit:(x.unit||"").trim(),qty:(x.qty||"").trim(),times:(x.times||"").trim(),sub:(x.sub||"").trim()}))}))};
+  const L=a=>(a||[]).map(x=>String(x).trim()).filter(Boolean),T=x=>String(x||"").trim();
+  return {order:r.order||0,name:T(r.name),place:T(r.place),why:T(r.why),problem:T(r.problem),
+    quad:Object.fromEntries(QUAD.map(([k])=>[k,L(r.quad[k])])),
+    assets:Object.fromEntries(ASSETS.map(([k])=>[k,L((r.assets||{})[k])])),
+    run:{who:T((r.run||{}).who),money:T((r.run||{}).money),last:T((r.run||{}).last)},
+    risks:(r.risks||[]).map(x=>({risk:T(x.risk),plan:T(x.plan)})).filter(x=>x.risk||x.plan),
+    advice:T(r.advice),note:T(r.note),ideas:L(r.ideas),
+    tables:(r.tables||[]).map(t=>({title:T(t.title),total:T(t.total),rows:t.rows.filter(x=>Object.values(x).some(v=>String(v).trim())).map(x=>({item:T(x.item),unit:T(x.unit),qty:T(x.qty),times:T(x.times),sub:T(x.sub)}))}))};
 }
 $("save").onclick=async()=>{
   if(!edDirty)return;$("save").disabled=true;
@@ -958,7 +1073,7 @@ $("pinReset").onclick=async()=>{
 };
 function histSummary(d){
   const q=d.quad||{},cells=QUAD.map(([k,t])=>`${t} ${(q[k]||[]).length}`).join("・");
-  const a=analyze(d);return `${d.place||"地點未填"}｜${cells}｜解方 ${(d.ideas||[]).length}｜預算 ${fmt(a.total)} 元`;
+  const a=analyze(d);return `${d.place||"地點未填"}｜完成 ${a.done}/${NSTEP} 題｜${cells}｜解方 ${(d.ideas||[]).length}｜預算 ${fmt(a.total)} 元｜風險 ${a.risks.length} 組`;
 }
 $("histBtn").onclick=async()=>{
   if(edDirty){toast("還有尚未儲存的修改，請先儲存或放棄修改");return}
