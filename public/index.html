@@ -218,6 +218,52 @@ label.f textarea{min-height:120px;line-height:1.6}
 .chips-hint span{background:var(--soft);border-radius:999px;padding:2px 10px}
 .fset h4 .qn{font-family:var(--display);color:var(--accent);font-size:20px;margin-right:6px}
 @media (max-width:520px){.risk{grid-template-columns:1fr}}
+.unlock{border:2px dashed #f0d9ad;background:var(--sun-soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.unlock b{color:#a8741a}
+.unlock.open{border:none;background:linear-gradient(135deg,#ffe9c2,#ffd2c2)}
+.unlock .row{display:flex;gap:8px;flex-wrap:wrap}
+.deco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.deco-card{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.deco-card b{font-size:15px;color:var(--deep)}
+.deco-card small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.deco-card span{margin-top:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.deco-card.on{border-color:var(--accent);background:#fff5f1}
+.deco-card.on span{color:var(--accent)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button.on{box-shadow:0 0 0 3px var(--deep)}
+.deco-st{font-size:13px;color:var(--muted)}
+body.presenting .brand,body.presenting .hud,body.presenting .teacher-btn,body.presenting .panel{display:none!important}
+.show{position:fixed;inset:0;z-index:15;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px 16px 64px}
+.show>*{pointer-events:auto}
+.show-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.show-title{background:rgba(255,255,255,.94);border-radius:20px;padding:10px 18px;box-shadow:0 6px 20px rgba(20,60,70,.2);margin-right:auto;max-width:min(640px,100%)}
+.show-title .eb{font-size:13px;font-weight:700;color:var(--accent)}
+.show-title h1{font-family:var(--display);font-size:clamp(24px,4vw,40px);margin:0;color:var(--deep);line-height:1.2}
+.show-title div{font-weight:700;color:var(--muted)}
+.show-tools{display:flex;gap:6px;flex-wrap:wrap}
+.show-card{align-self:center;width:min(1000px,100%);background:rgba(255,255,255,.96);border-radius:24px;box-shadow:0 14px 40px rgba(20,60,70,.28);padding:16px 22px 18px;max-height:46vh;display:flex;flex-direction:column;gap:10px}
+.show-head{display:flex;align-items:center;gap:12px}
+.show-head .qn{font-family:var(--display);font-size:38px;color:var(--accent);line-height:1}
+.show-head h2{margin:0;font-size:clamp(20px,2.6vw,28px);color:var(--deep);flex:1}
+.show-head .pg{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.show-body{overflow-y:auto;font-size:clamp(16px,1.9vw,21px);line-height:1.6;min-height:0}
+.show-body ul{margin:4px 0;padding-left:1.2em}
+.show-body .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.show-body .box{background:var(--soft);border-radius:14px;padding:10px 14px}
+.show-body .box small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.show-body .big{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);color:var(--deep)}
+.show-body .quote{font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--deep);background:var(--sun-soft);border-radius:14px;padding:10px 16px;margin:0 0 8px}
+.show-nav{display:flex;align-items:center;gap:8px}
+.show-nav .dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+.show-nav .dots button{width:30px;height:30px;border-radius:50%;border:none;background:var(--soft);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.show-nav .dots button.on{background:var(--accent);color:#fff}
+@media (max-width:760px){.show{padding:10px 10px 58px}.show-card{max-height:52vh;padding:12px 14px}.show-head .qn{font-size:28px}.show-nav .dots{display:none}}
+.placebar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:12;background:rgba(255,255,255,.97);border-radius:999px;box-shadow:0 8px 24px rgba(20,60,70,.25);padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px)}
+.placebar span{font-size:14px;font-weight:700;color:var(--deep)}
+.placebar small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+body.placing .panel,body.placing .teacher-btn{display:none!important}
+body.placing #scene{cursor:grab}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
@@ -269,6 +315,7 @@ label.f textarea{min-height:120px;line-height:1.6}
       <button role="tab" data-tab="home" class="on">我的島屋</button>
       <button role="tab" data-tab="work">我的作業</button>
       <button role="tab" data-tab="edit" class="edit">填寫作業</button>
+      <button role="tab" data-tab="deco" hidden>裝飾島屋</button>
     </div>
   </div>
   <div class="pb" id="pBody"></div>
@@ -300,6 +347,14 @@ label.f textarea{min-height:120px;line-height:1.6}
     </div>
   </div>
 </div>
+<div class="show" id="show" hidden>
+  <div class="show-top"><div class="show-title"><div class="eb" id="shEb"></div><h1 id="shTitle"></h1><div id="shWho"></div></div>
+    <div class="show-tools"><button class="btn" id="shFs">全螢幕</button><button class="btn" id="shFw">放煙火</button><button class="btn pri" id="shExit">結束報告</button></div></div>
+  <div class="show-card" id="shCard"><div class="show-head"><span class="qn" id="shQn"></span><h2 id="shH"></h2><span class="pg" id="shPg"></span></div>
+    <div class="show-body" id="shBody"></div>
+    <div class="show-nav"><button class="btn" id="shPrev">← 上一頁</button><div class="dots" id="shDots"></div><button class="go sm" id="shNext">下一頁 →</button></div></div>
+</div>
+<div class="placebar" id="placeBar" hidden><span>拖曳裝飾，移到想要的位置<small>點一下裝飾可以轉向；拖空地可以轉動鏡頭</small></span><button class="go sm" id="placeDone">完成擺放</button></div>
 <div class="toast" id="toast" hidden></div>
 <div class="confetti" id="confetti"></div>
 
@@ -536,7 +591,7 @@ function buildDecor(){
   }
 }
 /* my house, built from progress */
-function buildMyHouse(a){
+function buildMyHouse(a,deco={}){
   const g=new T.Group();
   const st=a.steps,lit=st[6];
   const ring=mesh(new T.RingGeometry(1.9,2.3,24),"#ffc552",0,.03,0,{emissive:"#ffb02e",emissiveIntensity:.8,side:T.DoubleSide});
@@ -548,7 +603,7 @@ function buildMyHouse(a){
   if(st[0])g.add(mesh(new T.BoxGeometry(2.6,.28,2.4),"#c9c2b4",0,.14,0));
   else{for(let i=0;i<10;i++){const u=i/10*6.28;g.add(mesh(new T.BoxGeometry(.25,.18,.25),"#b9b1a3",Math.sin(u)*1.2,.09,Math.cos(u)*1.2))}}
   // 02 牆壁（還沒有就是鷹架）
-  if(st[1])g.add(mesh(new T.BoxGeometry(2.1,1.5,1.9),"#fff2df",0,1.03,0));
+  if(st[1])g.add(mesh(new T.BoxGeometry(2.1,1.5,1.9),deco.wall||"#fff2df",0,1.03,0));
   else if(st[0]){
     [[-1,-.9],[1,-.9],[-1,.9],[1,.9]].forEach(([x,z])=>g.add(mesh(new T.BoxGeometry(.08,1.6,.08),"#d39a52",x,1.08,z)));
     g.add(mesh(new T.BoxGeometry(2.1,.08,.08),"#d39a52",0,1.6,.9));
@@ -560,7 +615,7 @@ function buildMyHouse(a){
     [-.55,.55].forEach(z=>g.add(mesh(new T.BoxGeometry(.05,.38,.38),lit?"#ffe18a":"#7fb6c9",1.06,1.15,z,lit?{emissive:"#ffc23d",emissiveIntensity:1}:undefined)));
   }
   // 04 屋頂
-  if(st[3]){const roof=mesh(new T.ConeGeometry(1.75,1.2,4),"#ff7f5c",0,2.38,0);roof.rotation.y=Math.PI/4;g.add(roof);g.add(mesh(new T.BoxGeometry(.28,.6,.28),"#c45a3e",.6,2.6,-.3))}
+  if(st[3]){const roof=mesh(new T.ConeGeometry(1.75,1.2,4),deco.roof||"#ff7f5c",0,2.38,0);roof.rotation.y=Math.PI/4;g.add(roof);g.add(mesh(new T.BoxGeometry(.28,.6,.28),"#c45a3e",.6,2.6,-.3))}
   // 05 旗子
   if(st[4]){
     const fp=new T.Group();fp.add(mesh(new T.CylinderGeometry(.04,.04,2.6,5),"#ffffff",0,1.3,0));
@@ -583,14 +638,106 @@ function buildMyHouse(a){
   }
   return g;
 }
+let hiddenNear=[],myDeco=null;
 function placeMyHouse(id){
   removeMyHouse();
   const rec=STUDENTS[id];if(!rec||!scene)return;
+  const deco=(previewDeco&&current===id)?previewDeco:(rec.deco||{});
   const idx=Math.max(0,(rec.order||Object.keys(STUDENTS).sort().indexOf(id)+1)-1)%plots.length;
   myPlot=plots[idx];myPlot.deco.visible=false;
-  myHouse=buildMyHouse(analyze(rec));myHouse.position.copy(myPlot.pos);myHouse.rotation.y=myPlot.angle;myHouse.scale.setScalar(1.35);scene.add(myHouse);
+  myHouse=buildMyHouse(analyze(rec),deco);
+  if((deco.items||[]).length){
+    const dg=decoGroup(deco);myHouse.add(dg);myDeco=dg;const prev=myHouse.userData.tick;myHouse.userData.tick=t=>{prev&&prev(t);dg.userData.tick(t)};
+    // 清出周圍空地，裝飾才不會撞到鄰居
+    plots.forEach(pl=>{if(pl!==myPlot&&pl.deco.visible&&pl.pos.distanceTo(myPlot.pos)<6.4){pl.deco.visible=false;hiddenNear.push(pl)}});
+  }
+  myHouse.position.copy(myPlot.pos);myHouse.rotation.y=myPlot.angle;myHouse.scale.setScalar(1.35);scene.add(myHouse);
 }
-function removeMyHouse(){if(myHouse){scene.remove(myHouse);myHouse=null}if(myPlot){myPlot.deco.visible=true;myPlot=null}}
+function removeMyHouse(){myDeco=null;if(myHouse){scene.remove(myHouse);myHouse=null}if(myPlot){myPlot.deco.visible=true;myPlot=null}hiddenNear.forEach(pl=>pl.deco.visible=true);hiddenNear=[]}
+/* ---------- 裝飾工坊 ---------- */
+const DECOS=[
+  ["windmill","風車","澎湖的風，轉起來就是能量",[-2.7,-1.8]],
+  ["lighthouse","燈塔","照亮方向，也照亮回家的路",[2.7,-1.8]],
+  ["caizhai","菜宅","咾咕石圍起來的澎湖菜園",[-2.9,.9]],
+  ["flowers","天人菊花圃","澎湖的縣花，海風再大也開",[-2.0,2.7]],
+  ["boat","漁船","出海捕小管、土魠魚",[2.7,2.6]],
+  ["weir","石滬","小小的雙心石滬模型",[0,3.4]],
+  ["shigandang","石敢當","立在路口、海邊，鎮風煞保平安",[1.1,2.5]],
+  ["temple","小廟","地方信仰的中心",[2.9,.7]]];
+const ROOFS=["#ff7f5c","#3e8fa3","#f2b134","#7c86c9","#5aa874","#e26d5a"];
+const WALLS=["#fff2df","#ffe0e0","#e3f1ff","#e6f5dc","#fff6c2"];
+function decoItem(id,g){
+  const add=(m)=>{g.add(m);return m};
+  if(id==="windmill"){
+    add(mesh(new T.CylinderGeometry(.09,.16,3.6,6),"#f7f7f2",0,1.8,0));
+    const hub=new T.Group();hub.position.set(0,3.6,.18);
+    for(let i=0;i<3;i++){const b=mesh(new T.BoxGeometry(.13,1.6,.04),"#ffffff");b.geometry.translate(0,.8,0);b.rotation.z=i*Math.PI*2/3;hub.add(b)}
+    hub.add(mesh(new T.SphereGeometry(.15,6,4),"#e9e9e2"));g.add(hub);
+    return t=>hub.rotation.z=t*1.6;
+  }
+  if(id==="lighthouse"){
+    [0,1,2].forEach(i=>add(mesh(new T.CylinderGeometry(.42-i*.06,.48-i*.06,.7,8),i%2?"#e8553f":"#ffffff",0,.35+i*.7,0)));
+    const lamp=add(mesh(new T.CylinderGeometry(.34,.34,.42,8),"#fff6c8",0,2.3,0,{emissive:"#ffd76a",emissiveIntensity:.9}));
+    add(mesh(new T.ConeGeometry(.46,.5,8),"#e8553f",0,2.76,0));
+    return t=>lamp.material.emissiveIntensity=.6+Math.sin(t*3)*.4;
+  }
+  if(id==="caizhai"){
+    for(let i=0;i<16;i++){const side=i>>2,k=i%4,u=-.75+k*.5;const [x,z]=side===0?[u,-.9]:side===1?[.9,u]:side===2?[-u,.9]:[-.9,-u];add(mesh(jitter(new T.BoxGeometry(.5,.42,.32),.08),i%3?"#e7e1d4":"#d6cfbf",x,.21,z)).rotation.y=side%2?Math.PI/2:0}
+    [-.4,0,.4].forEach(x=>{add(mesh(new T.BoxGeometry(.28,.1,1.2),"#8a6440",x,.05,0));for(let k=0;k<3;k++)add(mesh(new T.IcosahedronGeometry(.12,0),"#6cc04a",x,.18,-.4+k*.4))});
+    return null;
+  }
+  if(id==="flowers"){
+    const cols=["#f2541b","#ffb000","#d8323c","#ff8a00"];
+    for(let i=0;i<18;i++){const r=Math.sqrt(R())*.9,u=R()*6.28,x=Math.sin(u)*r,z=Math.cos(u)*r;
+      add(mesh(new T.CylinderGeometry(.02,.02,.32,4),"#4f9d57",x,.16,z));add(mesh(new T.CylinderGeometry(.13,.13,.05,6),cols[i%4],x,.34,z));add(mesh(new T.SphereGeometry(.05,5,3),"#7a3b12",x,.37,z))}
+    return null;
+  }
+  if(id==="boat"){
+    const b=new T.Group();
+    b.add(mesh(new T.BoxGeometry(1.7,.42,.7),"#ffffff",0,.42,0));b.add(mesh(new T.BoxGeometry(1.72,.12,.72),"#3e8fa3",0,.24,0));
+    b.add(mesh(new T.BoxGeometry(.55,.45,.5),"#ffd56a",-.3,.85,0));
+    b.add(mesh(new T.CylinderGeometry(.03,.03,1.2,4),"#8b6a46",.3,1.2,0));
+    ["#e8553f","#ffd56a","#3e8fa3"].forEach((c,i)=>{const f=mesh(new T.BoxGeometry(.02,.16,.24),c,.3,1.6-i*.2,.12);b.add(f)});
+    [-.6,.6].forEach(x=>b.add(mesh(new T.BoxGeometry(.12,.22,.8),"#8b6a46",x,.11,0)));
+    b.rotation.y=.4;g.add(b);
+    return t=>b.rotation.z=Math.sin(t*1.2)*.03;
+  }
+  if(id==="weir"){
+    [1,.62].forEach(sc=>{for(let i=0;i<36;i++){const u=i/36*Math.PI*2,x=16*Math.pow(Math.sin(u),3),y=13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);add(mesh(new T.BoxGeometry(.13,.1,.13),"#6f6a63",x*.045*sc,.05,-y*.045*sc))}});
+    add(mesh(new T.CylinderGeometry(1.15,1.15,.03,16),"#7fd0cf",0,.015,0,{transparent:true,opacity:.7}));
+    return null;
+  }
+  if(id==="shigandang"){
+    add(mesh(jitter(new T.BoxGeometry(.7,.18,.45),.05),"#b9b1a3",0,.09,0));
+    add(mesh(new T.BoxGeometry(.42,1.25,.18),"#d9d3c7",0,.8,0));
+    add(mesh(new T.BoxGeometry(.48,.12,.22),"#c8c0b0",0,1.48,0));
+    // 正面刻字
+    const cv=document.createElement("canvas");cv.width=64;cv.height=192;const cx=cv.getContext("2d");
+    cx.fillStyle="#e6e0d3";cx.fillRect(0,0,64,192);cx.fillStyle="#c0392b";cx.font="bold 44px 'Noto Sans TC',sans-serif";cx.textAlign="center";cx.textBaseline="middle";
+    ["石","敢","當"].forEach((c,i)=>cx.fillText(c,32,34+i*62));
+    const tex=new T.CanvasTexture(cv);
+    const face=new T.Mesh(new T.PlaneGeometry(.34,1.02),new T.MeshStandardMaterial({map:tex,roughness:1}));face.position.set(0,.8,.092);g.add(face);
+    return null;
+  }
+  if(id==="temple"){
+    add(mesh(new T.BoxGeometry(1.4,.2,1.1),"#c9c2b4",0,.1,0));
+    add(mesh(new T.BoxGeometry(1.2,.85,.9),"#d84a3a",0,.62,0));
+    add(mesh(new T.BoxGeometry(.4,.55,.04),"#7a2a1f",0,.48,.46));
+    const roof=add(mesh(new T.BoxGeometry(1.6,.16,1.2),"#2e6e5e",0,1.12,0));
+    [-1,1].forEach(sx=>{const e=add(mesh(new T.BoxGeometry(.28,.1,.12),"#2e6e5e",sx*.86,1.24,.5));e.rotation.z=sx*.5});
+    add(mesh(new T.SphereGeometry(.1,6,4),"#f2b134",0,1.3,0));
+    return null;
+  }
+  return null;
+}
+function decoGroup(deco){
+  const g=new T.Group(),ticks=[];
+  (deco.items||[]).forEach(id=>{const d=DECOS.find(x=>x[0]===id);if(!d)return;const sub=new T.Group();const tk=decoItem(id,sub);
+    const p=(deco.pos||{})[id]||d[3];sub.position.set(p[0],0,p[1]);sub.rotation.y=(deco.rot||{})[id]||0;sub.userData.decoId=id;g.add(sub);if(tk)ticks.push(tk)});
+  g.userData.tick=t=>ticks.forEach(f=>f(t));
+  return g;
+}
+
 /* fireworks */
 const fws=[];
 function firework(pos,color){
@@ -625,7 +772,8 @@ function focusPlot(){
 }
 function applyOffset(){
   if(!camera)return;const w=innerWidth,h=innerHeight;
-  if(current&&!$("panel").hidden){
+  if(presenting){const c=$("shCard"),top=document.querySelector(".show-title");const ch=(c?c.offsetHeight:h*.4)+64,th=top?top.offsetHeight+16:0;camera.setViewOffset(w,h,0,(ch-th)/2,w,h);return}
+  if(current&&!$("panel").hidden&&!placing){
     if(w>=760)camera.setViewOffset(w,h,Math.min($("panel").classList.contains("wide")?740:460,w*.6)/2,0,w,h);
     else camera.setViewOffset(w,h,0,h*($("panel").classList.contains("wide")?.88:.64)/2-20,w,h);
   }else camera.clearViewOffset();
@@ -633,13 +781,17 @@ function applyOffset(){
 function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();applyOffset();if(!current)landingView()}
 function bindControls(){
   const el=renderer.domElement,pts=new Map();let pinch=0;
-  el.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointerdown",e=>{
+    const o=pickDeco(e);
+    if(o){const g=groundLocal(e);drag={obj:o,id:e.pointerId,moved:false,dx:g?g.local.x-o.position.x:0,dz:g?g.local.z-o.position.z:0,sx:e.clientX,sy:e.clientY};o.scale.setScalar(1.12);el.setPointerCapture(e.pointerId);return}
+    pts.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId)});
   el.addEventListener("pointermove",e=>{
+    if(drag&&drag.id===e.pointerId){if(drag.moved||Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)dragTo(e);return}
     if(!pts.has(e.pointerId))return;const [x0,y0]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===1){camG.theta-=(e.clientX-x0)*.006;camG.phi=Math.min(1.35,Math.max(.45,camG.phi-(e.clientY-y0)*.004));idleSpin=false}
     else if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom((pinch-d)*.08);pinch=d}
   });
-  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0};
+  const up=e=>{if(drag&&drag.id===e.pointerId){dropDeco();return}pts.delete(e.pointerId);if(pts.size<2)pinch=0};
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
   el.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY*.03)},{passive:false});
   $("zin").onclick=()=>zoom(-6);$("zout").onclick=()=>zoom(6);
@@ -649,6 +801,7 @@ const tagEl=document.createElement("div");tagEl.className="tag";tagEl.hidden=tru
 function tick(){
   const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
   if(idleSpin)camG.theta+=dt*.05;
+  if(presenting)camG.theta+=dt*.1;
   const k=1-Math.pow(.04,dt);
   for(const key in camS)camS[key]+=(camG[key]-camS[key])*k;
   const sp=Math.sin(camS.phi);
@@ -661,11 +814,137 @@ function tick(){
   if(myHouse&&myHouse.userData.tick)myHouse.userData.tick(t);
   if(myHouse&&current&&analyze(STUDENTS[current]||{}).steps[6]){fwTimer-=dt;if(fwTimer<=0){fwTimer=3.2;const q=myPlot.pos.clone();q.y+=7;q.x+=(R()-.5)*4;firework(q,["#ffc552","#ff7f5c","#5cc1c4"][(R()*3)|0])}}
   stepFireworks(dt);
-  if(myHouse&&current){const v=myPlot.pos.clone();v.y+=4.2;v.project(camera);
+  if(myHouse&&current&&!presenting){const v=myPlot.pos.clone();v.y+=4.2;v.project(camera);
     if(v.z<1){tagEl.hidden=false;tagEl.style.transform=`translate(${(v.x*.5+.5)*innerWidth}px,${(-v.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`}else tagEl.hidden=true}
   else tagEl.hidden=true;
   renderer.render(scene,camera);
 }
+
+/* ---------- 裝飾島屋分頁 ---------- */
+let decoVer=0;
+function curDeco(){const d=previewDeco||(STUDENTS[current]||{}).deco||{};return {items:[...(d.items||[])],pos:{...(d.pos||{})},rot:{...(d.rot||{})},roof:d.roof||"",wall:d.wall||"",sign:d.sign||""}}
+function renderDeco(){
+  const d=curDeco();
+  $("pBody").innerHTML=`
+  <div class="unlock open"><b>裝飾島屋</b><span>點一下就會蓋上，再點一下就拆掉；蓋好後按「移動裝飾位置」，就可以把它們拖到想放的地方。修改會自動儲存。</span><div class="row"><button class="btn" id="placeBtn" ${d.items.length?"":"disabled"}>移動裝飾位置</button><button class="go sm" data-present="1">上台報告</button><span class="deco-st" id="decoSt"></span></div></div>
+  <div class="fset"><h4>島屋招牌</h4>${field("你的計畫名稱（最多 16 個字）","d_sign",d.sign,{ph:"例如：西衛麵線體驗工坊"})}</div>
+  <div class="fset"><h4>蓋點什麼</h4><div class="deco-grid">${DECOS.map(([id,n,desc])=>`<button class="deco-card ${d.items.includes(id)?"on":""}" data-deco="${id}"><b>${n}</b><small>${desc}</small><span>${d.items.includes(id)?"已蓋上・點一下拆掉":"點一下蓋上"}</span></button>`).join("")}</div></div>
+  <div class="fset"><h4>屋頂顏色</h4><div class="sw">${ROOFS.map(c=>`<button data-roof="${c}" style="background:${c}" class="${(d.roof||ROOFS[0])===c?"on":""}" aria-label="屋頂顏色 ${c}"></button>`).join("")}</div>
+    <h4>牆壁顏色</h4><div class="sw">${WALLS.map(c=>`<button data-wall="${c}" style="background:${c}" class="${(d.wall||WALLS[0])===c?"on":""}" aria-label="牆壁顏色 ${c}"></button>`).join("")}</div></div>`;
+  const change=(fn)=>{const nd=curDeco();fn(nd);previewDeco=nd;decoVer++;placeMyHouse(current);queueDecoSave()};
+  $("pBody").querySelectorAll("[data-deco]").forEach(b=>b.onclick=()=>{const id=b.dataset.deco;change(nd=>{nd.items=nd.items.includes(id)?nd.items.filter(x=>x!==id):[...nd.items,id]});
+    const on=curDeco().items.includes(id);b.classList.toggle("on",on);$("placeBtn").disabled=!curDeco().items.length;b.querySelector("span").textContent=on?"已蓋上・點一下拆掉":"點一下蓋上";if(on){const p=myPlot.pos.clone();p.y+=5;firework(p,"#ffc552")}});
+  $("pBody").querySelectorAll("[data-roof]").forEach(b=>b.onclick=()=>{change(nd=>nd.roof=b.dataset.roof);$("pBody").querySelectorAll("[data-roof]").forEach(x=>x.classList.toggle("on",x===b))});
+  $("pBody").querySelectorAll("[data-wall]").forEach(b=>b.onclick=()=>{change(nd=>nd.wall=b.dataset.wall);$("pBody").querySelectorAll("[data-wall]").forEach(x=>x.classList.toggle("on",x===b))});
+  $("f_d_sign").addEventListener("input",e=>{const v=e.target.value.slice(0,16);change(nd=>nd.sign=v);renderTag()});
+  $("pBody").querySelectorAll("[data-present]").forEach(b=>b.onclick=startShow);
+  $("placeBtn").onclick=startPlacing;
+}
+/* ---------- 拖曳擺放 ---------- */
+let placing=false,drag=null;
+const ray=T?new T.Raycaster():null,ndc=T?new T.Vector2():null;
+function startPlacing(){
+  if(!myPlot)return;placing=true;document.body.classList.add("placing");$("placeBar").hidden=false;applyOffset();
+  idleSpin=false;camG.tx=myPlot.pos.x;camG.ty=myPlot.pos.y;camG.tz=myPlot.pos.z;camG.dist=innerWidth<760?20:15;camG.phi=.72;
+}
+function endPlacing(){placing=false;drag=null;document.body.classList.remove("placing");$("placeBar").hidden=true;applyOffset();focusPlot()}
+$("placeDone").onclick=endPlacing;
+function setRay(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera)}
+function pickDeco(e){
+  if(!placing||!myDeco)return null;setRay(e);
+  const hit=ray.intersectObjects(myDeco.children,true)[0];if(!hit)return null;
+  let o=hit.object;while(o&&!o.userData.decoId)o=o.parent;return o||null;
+}
+function groundLocal(e){
+  setRay(e);const plane=new T.Plane(new T.Vector3(0,1,0),-myPlot.pos.y),pt=new T.Vector3();
+  if(!ray.ray.intersectPlane(plane,pt))return null;return {world:pt.clone(),local:myHouse.worldToLocal(pt)};
+}
+function dragTo(e){
+  const g=groundLocal(e);if(!g||!drag)return;
+  let x=g.local.x-drag.dx,z=g.local.z-drag.dz;
+  const r=Math.hypot(x,z);if(r>4.2){x*=4.2/r;z*=4.2/r}            // 只能放在清出來的空地
+  if(Math.abs(x)<1.5&&Math.abs(z)<1.4){if(1.5-Math.abs(x)<1.4-Math.abs(z))x=Math.sign(x||1)*1.5;else z=Math.sign(z||1)*1.4} // 不能蓋在房子裡
+  const w=myHouse.localToWorld(new T.Vector3(x,0,z));if(Math.hypot(w.x,w.z)>14.2)return; // 不能掉進海裡
+  drag.obj.position.set(x,0,z);drag.moved=true;
+}
+function dropDeco(){
+  if(!drag)return;const o=drag.obj,id=o.userData.decoId;o.scale.setScalar(1);
+  const nd=curDeco();
+  if(drag.moved)nd.pos[id]=[Math.round(o.position.x*100)/100,Math.round(o.position.z*100)/100];
+  else{const r=((nd.rot[id]||0)+Math.PI/4)%(Math.PI*2);nd.rot[id]=Math.round(r*100)/100;o.rotation.y=nd.rot[id]}
+  previewDeco=nd;decoVer++;queueDecoSave();drag=null;
+}
+function renderTag(){const rec=STUDENTS[current];if(!rec)return;const sign=(curDeco().sign||"").trim();
+  tagEl.innerHTML=sign?`${esc(sign)}<small>${esc(rec.name)}・${esc(rec.place||"")}</small>`:`${esc(rec.name)}的島屋<small>${esc(rec.place||"")}</small>`}
+function queueDecoSave(){const st=$("decoSt");if(st)st.textContent="儲存中…";clearTimeout(decoTimer);decoTimer=setTimeout(saveDeco,900)}
+async function saveDeco(){
+  if(decoSaving){queueDecoSave();return}
+  if(!previewDeco||!current)return;decoSaving=true;const sent=curDeco(),v=decoVer;
+  try{const d=await api("deco",{name:STUDENTS[current].name,pin:MYPIN,deco:sent});
+    STUDENTS={[d.id]:d.student};
+    if(decoVer===v){previewDeco=null;const st=$("decoSt");if(st)st.textContent="已儲存"}
+    else queueDecoSave(); // 儲存途中又有修改，再存一次最新的
+  }
+  catch(e){const st=$("decoSt");if(st)st.textContent="儲存失敗，請再改一次";
+    toast(e.code==="not_found"?"裝飾存不進去：網站後端可能還是舊版，請通知老師更新":"裝飾儲存失敗，請再試一次")}
+  finally{decoSaving=false}
+}
+
+/* ---------- 上台報告 ---------- */
+const SHOT=[{d:26,phi:.92},{d:15,phi:1.05},{d:13,phi:1.15},{d:12,phi:1.1},{d:16,phi:.82},{d:12,phi:1.18},{d:14,phi:1.0},{d:13,phi:1.1},{d:28,phi:.8}];
+function showSlides(rec){
+  const a=analyze(rec),q=rec.quad||{},A=rec.assets||{},run=rec.run||{};
+  const li=(arr,n=5)=>(arr||[]).length?`<ul>${arr.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join("")}${arr.length>n?`<li>……還有 ${arr.length-n} 筆</li>`:""}</ul>`:'<p style="color:var(--muted)">（還沒寫）</p>';
+  const txt=t=>(t||"").trim()?`<p style="margin:0;white-space:pre-wrap">${esc(t)}</p>`:'<p style="color:var(--muted)">（還沒寫）</p>';
+  const sign=((rec.deco||{}).sign||"").trim();
+  const risks=(rec.risks||[]).filter(x=>(x.risk||"").trim()||(x.plan||"").trim());
+  const rows=a.tables.flatMap(t=>t.rows).filter(r=>r.subN).sort((x,y)=>y.subN-x.subN).slice(0,3);
+  return [
+    ["","我的島屋",`<div class="cols"><div class="box"><small>報告人</small><div class="big">${esc(rec.name)}</div></div><div class="box"><small>我的地方</small><div class="big">${esc(rec.place||"—")}</div></div>${sign?`<div class="box"><small>計畫名稱</small><div class="big">${esc(sign)}</div></div>`:""}</div>`],
+    ["01",STEP_INFO[0][1],`<div class="box" style="margin-bottom:8px"><small>我的地方</small><b>${esc(rec.place||"—")}</b></div>${txt(rec.why)}`],
+    ["02",STEP_INFO[1][1],`<div class="cols"><div class="box"><small>數字・發生了什麼？</small>${li(q.num)}</div><div class="box"><small>觀察・現場長什麼樣？</small>${li(q.obs)}</div></div>`],
+    ["03",STEP_INFO[2][1],`${(rec.problem||"").trim()?`<p class="quote">${esc(rec.problem)}</p>`:""}<div class="cols"><div class="box"><small>訪談・為什麼？</small>${li(q.itv,3)}</div><div class="box"><small>行為・他們實際怎麼選擇？</small>${li(q.beh,3)}</div></div>`],
+    ["04",STEP_INFO[3][1],`<div class="cols">${ASSETS.filter(([k])=>(A[k]||[]).length).map(([k,t,sub])=>`<div class="box"><small>${t}・${sub}</small>${li(A[k],4)}</div>`).join("")||'<p style="color:var(--muted)">（還沒寫）</p>'}</div>`],
+    ["05",STEP_INFO[4][1],(rec.ideas||[]).length?`<ul>${rec.ideas.map(x=>`<li style="margin:6px 0"><b>${esc(x)}</b></li>`).join("")}</ul>`:'<p style="color:var(--muted)">（還沒寫）</p>'],
+    ["06",STEP_INFO[5][1],`<div class="cols">${[["who","誰來做？"],["money","錢從哪裡來？"],["last","一年後還在嗎？"]].map(([k,t])=>`<div class="box"><small>${t}</small>${esc(run[k]||"（還沒寫）")}</div>`).join("")}<div class="box"><small>需要的預算</small><div class="big">${fmt(a.total)} 元</div>${rows.length?`<ul style="font-size:.85em">${rows.map(r=>`<li>${esc(r.item)}：${fmt(r.subN)} 元</li>`).join("")}</ul>`:""}</div></div>`],
+    ["07",STEP_INFO[6][1],risks.length?`<div class="cols">${risks.map(x=>`<div class="box"><small style="color:var(--warn)">可能失敗的原因</small>${esc(x.risk||"—")}<small style="color:var(--leaf);margin-top:6px">我的因應方式</small>${esc(x.plan||"—")}</div>`).join("")}</div>`:'<p style="color:var(--muted)">（還沒寫）</p>'],
+    ["","謝謝聆聽",`<div class="cols"><div class="box"><small>${esc(rec.place||"")}</small><div class="big">${esc(sign||rec.name+"的島屋")}</div></div><div class="box"><small>報告人</small><div class="big">${esc(rec.name)}</div></div></div><p style="color:var(--muted);margin:8px 0 0">歡迎提問！</p>`]];
+}
+let SL=[];
+function startShow(){
+  const rec=STUDENTS[current];if(!rec)return;if(placing)endPlacing();
+  if(sDirty){toast("作業還沒儲存，先按「儲存」再上台");return}
+  SL=showSlides(rec);slide=0;presenting=true;document.body.classList.add("presenting");$("show").hidden=false;tagEl.hidden=true;
+  const sign=((rec.deco||{}).sign||"").trim();
+  $("shEb").textContent=`${rec.place||""}・個人學習成果`;$("shTitle").textContent=sign||`${rec.name}的島屋`;$("shWho").textContent=`報告人：${rec.name}`;
+  $("shDots").innerHTML=SL.map((x,i)=>`<button data-sl="${i}" aria-label="第 ${i+1} 頁">${x[0]||(i?"完":"封")}</button>`).join("");
+  $("shDots").querySelectorAll("[data-sl]").forEach(b=>b.onclick=()=>goSlide(+b.dataset.sl));
+  goSlide(0);
+}
+function goSlide(i){
+  slide=Math.max(0,Math.min(SL.length-1,i));const [n,h,body]=SL[slide];
+  $("shQn").textContent=n;$("shH").textContent=h;$("shPg").textContent=`${slide+1} / ${SL.length}`;$("shBody").innerHTML=body;$("shBody").scrollTop=0;
+  $("shPrev").disabled=slide===0;$("shNext").textContent=slide===SL.length-1?"結束報告":"下一頁 →";
+  $("shDots").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===slide));
+  if(myPlot){const sh=SHOT[slide]||SHOT[0];camG.tx=myPlot.pos.x;camG.ty=myPlot.pos.y+1.2;camG.tz=myPlot.pos.z;camG.dist=sh.d*(innerWidth<760?1.35:1);camG.phi=sh.phi}
+  applyOffset();
+  if(slide===SL.length-1){celebrate();confetti()}
+}
+function endShow(){
+  presenting=false;document.body.classList.remove("presenting");$("show").hidden=true;
+  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+  applyOffset();focusPlot();
+}
+$("shPrev").onclick=()=>goSlide(slide-1);
+$("shNext").onclick=()=>slide===SL.length-1?endShow():goSlide(slide+1);
+$("shExit").onclick=endShow;
+$("shFw").onclick=()=>{celebrate();confetti()};
+$("shFs").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast("這個瀏覽器不支援全螢幕，可以改用瀏覽器的全螢幕功能")}};
+document.addEventListener("keydown",e=>{if(!presenting)return;
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();$("shNext").click()}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();goSlide(slide-1)}
+  else if(e.key==="Escape"&&!document.fullscreenElement)endShow();
+  else if(e.key==="f"||e.key==="F")$("shFs").click();});
 
 /* ---------- 作業檢視（學生的「我的作業」與老師預覽共用） ---------- */
 const lines=a=>(a||[]).join("\n");
@@ -752,7 +1031,7 @@ function renderRiskEd(box,o,mark,p){
 
 /* ---------- student panel ---------- */
 let tab="home";
-let MYPIN="",draft=null,sDirty=false,sSaving=false;
+let MYPIN="",draft=null,sDirty=false,sSaving=false,previewDeco=null,decoTimer=null,decoSaving=false,presenting=false,slide=0;
 const draftKey=()=>"jfd_draft_"+current;
 function renderPanel(){
   const rec=STUDENTS[current];if(!rec){logout();return}
@@ -761,15 +1040,23 @@ function renderPanel(){
   $("pName").textContent=rec.name;
   $("pStars").innerHTML="★".repeat(a.done)+"<i>"+"★".repeat(NSTEP-a.done)+"</i>";
   $("pStarsTxt").textContent=`${a.done} / ${NSTEP}`;
-  tagEl.innerHTML=`${esc(rec.name)}的島屋<small>${esc(rec.place||"")}</small>`;
+  const sign=((rec.deco||{}).sign||"").trim();
+  tagEl.innerHTML=sign?`${esc(sign)}<small>${esc(rec.name)}・${esc(rec.place||"")}</small>`:`${esc(rec.name)}的島屋<small>${esc(rec.place||"")}</small>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   $("panel").classList.toggle("wide",tab==="edit");applyOffset();
   const eb=document.querySelector('.tabs button[data-tab="edit"]');eb.innerHTML="填寫作業"+(sDirty?'<i class="udot" title="尚未儲存"></i>':"");eb.hidden=previewing;
+  const complete=a.done===NSTEP;
+  const dt=document.querySelector('.tabs button[data-tab="deco"]');dt.hidden=!complete||previewing;
+  if(tab==="deco"&&(!complete||previewing))tab="home";
+  if(tab==="deco"){renderDeco();return}
   if(tab==="edit"){renderEdit();return}
   let h="";
   if(tab==="home"){
     if(CFG.notice)h+=`<div class="notice"><b>老師的公告</b>${esc(CFG.notice)}</div>`;
     if(rec.note)h+=`<div class="advice"><b>老師給你的話</b><p>${esc(rec.note)}</p></div>`;
+    if(complete)h+=`<div class="unlock open"><b>7 題全部完成！已解鎖</b><span>可以裝飾你的島屋，再用「上台報告」直接做口頭報告。</span><div class="row"><button class="go sm" data-present="1">上台報告</button>${previewing?"":'<button class="btn" data-godeco="1">裝飾島屋</button>'}</div></div>`;
+    else if(previewing)h+=`<div class="unlock"><b>老師預覽</b><span>這位同學還沒完成 7 題，老師仍可以先看報告畫面。</span><div class="row"><button class="btn" data-present="1">上台報告（預覽）</button></div></div>`;
+    else h+=`<div class="unlock"><b>完成 7 題就能解鎖（目前 ${a.done}/${NSTEP}）</b><span>蓋風車、燈塔、菜宅、天人菊花圃、漁船……把島屋裝飾好，再用「上台報告」直接做口頭報告。</span></div>`;
     h+=`<div><div class="h3">島屋怎麼蓋起來</div><ol class="steps">${STEP_INFO.map(([n,t,piece,cond],i)=>`<li class="${a.steps[i]?"done":""}"><span class="ck">${a.steps[i]?"✓":n}</span><span>${n}｜${t}<small>${cond}・完成就會${piece}</small></span></li>`).join("")}</ol></div>`;
     h+=`<div><div class="h3">接下來的任務</div>${a.todo.length?`<ul class="todo">${a.todo.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>${previewing?"":`<div class="todo-go"><button class="go sm" data-goedit="1">去填寫作業</button></div>`}`:`<div class="none">任務全部完成，島屋燈火通明！</div>`}</div>`;
     if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
@@ -779,6 +1066,8 @@ function renderPanel(){
   }
   $("pBody").innerHTML=h;
   $("pBody").querySelectorAll("[data-goedit]").forEach(b=>b.onclick=()=>{tab="edit";renderPanel();$("pBody").scrollTop=0});
+  $("pBody").querySelectorAll("[data-godeco]").forEach(b=>b.onclick=()=>{tab="deco";renderPanel();$("pBody").scrollTop=0});
+  $("pBody").querySelectorAll("[data-present]").forEach(b=>b.onclick=startShow);
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderPanel();$("pBody").scrollTop=0});
 
@@ -818,7 +1107,7 @@ async function saveMine(){
   const before=analyze(STUDENTS[current]);
   try{
     const d=await api("save",{name:STUDENTS[current].name,pin:MYPIN,student:draft});
-    if(d.api!==3){ // 後端還是舊版：新欄位會被丟掉，先保留草稿
+    if((d.api||0)<3){ // 後端還是舊版：新欄位會被丟掉，先保留草稿
       STUDENTS={[d.id]:d.student};current=d.id;
       try{localStorage.setItem(draftKey(),JSON.stringify({base:d.student.updatedAt||0,draft}))}catch(e){}
       const st=$("sSaveSt");if(st){st.textContent="沒有完整儲存";st.classList.add("dirty")}
@@ -829,7 +1118,7 @@ async function saveMine(){
     const after=analyze(d.student);
     const gained=after.steps.map((v,i)=>v&&!before.steps[i]?i:-1).filter(i=>i>=0);
     placeMyHouse(current);renderPanel();
-    if(gained.length){celebrate();confetti();toast("島屋升級！"+gained.map(i=>STEP_DONE_MSG[i]).join("、"))}
+    if(gained.length){celebrate();confetti();toast(after.done===NSTEP?"7 題全部完成！解鎖「裝飾島屋」和「上台報告」":"島屋升級！"+gained.map(i=>STEP_DONE_MSG[i]).join("、"))}
     else toast("已儲存");
   }catch(err){
     const st=$("sSaveSt");if(st){st.textContent="尚未儲存";st.classList.add("dirty")}
@@ -853,6 +1142,7 @@ function login(id,remember=true){
   setTimeout(()=>{celebrate();confetti()},700);
 }
 function logout(){
+  if(presenting)endShow();if(placing)endPlacing();clearTimeout(decoTimer);previewDeco=null;
   const wasPreview=previewing;previewing=false;current=null;STUDENTS={};MYPIN="";draft=null;sDirty=false;
   if(!wasPreview){try{localStorage.removeItem("jfd_island_name");sessionStorage.removeItem("jfd_pin")}catch(e){}}
   $("pinForm").hidden=true;$("pinIn").value="";$("pinSetBox").hidden=true;$("panel").classList.remove("wide");
@@ -941,7 +1231,7 @@ async function initData(){
 let edId=null,ed=null,edDirty=false,edBase=0,HASPIN={};
 const NEW_ID="__new__";
 function setDirty(v){edDirty=v;$("dirty").hidden=!v;$("save").disabled=!v;$("discard").hidden=!v}
-async function loadAll(){const d=await api("admin",{password:PW,action:"list"});if(d.api!==3)setTimeout(()=>toast("注意：Netlify 上的後端（netlify/functions/api.mjs）還是舊版，同學的 01、03、04、06、07 存不進去，請重新上傳 netlify 資料夾"),400);ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
+async function loadAll(){const d=await api("admin",{password:PW,action:"list"});if((d.api||0)<4)setTimeout(()=>toast("注意：Netlify 上的後端（netlify/functions/api.mjs）還是舊版，同學的 01、03、04、06、07 存不進去，請重新上傳 netlify 資料夾"),400);ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
 $("teacherBtn").onclick=async()=>{
   if(!PW){try{PW=sessionStorage.getItem("jfd_pw")||""}catch(e){}}
   if(PW){try{await loadAll();$("admin").hidden=false;return}catch(e){PW=""}}

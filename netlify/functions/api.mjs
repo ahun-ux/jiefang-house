@@ -3,12 +3,13 @@
 // POST /api/login   {name, pin}             回傳這位同學自己的資料（設過密碼就要密碼）
 // POST /api/setpin  {name, pin, newPin}     設定或更改 4 位數密碼
 // POST /api/save    {name, pin, student}    同學存檔（只開放 01–07 題的作業欄位）
+// POST /api/deco    {name, pin, deco}       同學裝飾島屋（完成 7 題後解鎖）
 // POST /api/admin   {password, action, ...} 老師後台（需 ADMIN_PASSWORD）
 import { getStore } from "@netlify/blobs";
 import SEEDS from "./seeds.mjs";
 
 export const config = { path: "/api/*" };
-const API_VERSION = 3; // 7 題版；前端會檢查這個數字
+const API_VERSION = 4; // 7 題版；前端會檢查這個數字
 
 const QK = ["num", "itv", "obs", "beh"];
 const AK = ["ren", "wen", "di", "chan", "jing"]; // 04 這裡有什麼可以用：人文地產景
@@ -47,6 +48,23 @@ function cleanRisks(rs) {
     .map((x) => ({ risk: clip(x && x.risk, 600), plan: clip(x && x.plan, 600) }))
     .filter((x) => x.risk || x.plan);
 }
+const DECO_ITEMS = ["windmill", "lighthouse", "caizhai", "flowers", "boat", "weir", "shigandang", "temple"];
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function cleanDeco(d) {
+  d = d || {};
+  // 舊版的「風獅爺」改成澎湖的「石敢當」
+  const items = [...new Set((Array.isArray(d.items) ? d.items : []).map((x) => (x === "lion" ? "shigandang" : x)).filter((x) => DECO_ITEMS.includes(x)))];
+  // 學生拖曳後的位置 [x, z]（以島屋為中心）與轉向角度
+  const pos = {}, rot = {};
+  const num = (v, lim) => (Number.isFinite(+v) ? Math.max(-lim, Math.min(lim, Math.round(+v * 100) / 100)) : null);
+  for (const id of items) {
+    const p = d.pos && d.pos[id];
+    if (Array.isArray(p) && num(p[0], 6) !== null && num(p[1], 6) !== null) pos[id] = [num(p[0], 6), num(p[1], 6)];
+    const r = d.rot && num(d.rot[id], 7);
+    if (r) rot[id] = r;
+  }
+  return { items, pos, rot, roof: HEX.test(d.roof || "") ? d.roof : "", wall: HEX.test(d.wall || "") ? d.wall : "", sign: clip(d.sign, 16) };
+}
 function cleanTables(ts) {
   return (Array.isArray(ts) ? ts : []).slice(0, 6).map((t) => ({
     title: clip(t && t.title, 60),
@@ -72,6 +90,7 @@ function cleanStudent(r = {}) {
     note: clip(r.note, 2000),
     ideas: list(r.ideas, 20, 1000),
     tables: cleanTables(r.tables),
+    deco: cleanDeco(r.deco),        // 完成後的裝飾與招牌
     updatedAt: Number(r.updatedAt) || 0,
     updatedBy: r.updatedBy === "student" || r.updatedBy === "teacher" ? r.updatedBy : "",
   };
@@ -184,6 +203,15 @@ export default async (req) => {
       return json({ ok: true, id: a.hit.id, student: rec, api: API_VERSION });
     }
 
+    // ---- 同學裝飾島屋：只改裝飾，不留修改紀錄 ----
+    if (route === "deco") {
+      const a = await authStudent(store, body, { requirePin: true });
+      if (a.res) return a.res;
+      const rec = cleanStudent({ ...a.hit.data, deco: body.deco });
+      await store.setJSON("s/" + a.hit.id, rec);
+      return json({ ok: true, id: a.hit.id, student: rec, api: API_VERSION });
+    }
+
     // ---- 老師後台 ----
     if (route === "admin") {
       const pw = adminPassword();
@@ -215,6 +243,7 @@ export default async (req) => {
           id = "s" + Date.now().toString(36);
           if (!rec.order) rec.order = Math.max(0, ...all.map((r) => r.data.order || 0)) + 1;
         }
+        if (prev && !(body.student && body.student.deco)) rec.deco = cleanDeco(prev.deco);
         rec.updatedAt = Date.now();
         rec.updatedBy = "teacher";
         await pushHistory(store, id, prev, "teacher");
