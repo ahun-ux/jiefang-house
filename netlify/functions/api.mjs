@@ -2,14 +2,16 @@
 // GET  /api/config                          網站文字（所有人）
 // POST /api/login   {name, pin}             回傳這位同學自己的資料（設過密碼就要密碼）
 // POST /api/setpin  {name, pin, newPin}     設定或更改 4 位數密碼
-// POST /api/save    {name, pin, student}    同學存檔（只開放地方、四象限、解方、預算）
+// POST /api/save    {name, pin, student}    同學存檔（只開放 01–07 題的作業欄位）
 // POST /api/admin   {password, action, ...} 老師後台（需 ADMIN_PASSWORD）
 import { getStore } from "@netlify/blobs";
 import SEEDS from "./seeds.mjs";
 
 export const config = { path: "/api/*" };
+const API_VERSION = 3; // 7 題版；前端會檢查這個數字
 
 const QK = ["num", "itv", "obs", "beh"];
+const AK = ["ren", "wen", "di", "chan", "jing"]; // 04 這裡有什麼可以用：人文地產景
 const CFG_KEYS = ["title", "sub", "welcome", "welcomeSub", "hint", "notFound", "notice"];
 const MAX_STUDENTS = 300;
 const MAX_HISTORY = 40;
@@ -32,6 +34,19 @@ function cleanQuad(q) {
   for (const k of QK) quad[k] = list(q && q[k], 40, 600);
   return quad;
 }
+function cleanAssets(a) {
+  const o = {};
+  for (const k of AK) o[k] = list(a && a[k], 30, 300);
+  return o;
+}
+function cleanRun(r) {
+  return { who: clip(r && r.who, 1000), money: clip(r && r.money, 1000), last: clip(r && r.last, 1000) };
+}
+function cleanRisks(rs) {
+  return (Array.isArray(rs) ? rs : []).slice(0, 10)
+    .map((x) => ({ risk: clip(x && x.risk, 600), plan: clip(x && x.plan, 600) }))
+    .filter((x) => x.risk || x.plan);
+}
 function cleanTables(ts) {
   return (Array.isArray(ts) ? ts : []).slice(0, 6).map((t) => ({
     title: clip(t && t.title, 60),
@@ -47,7 +62,12 @@ function cleanStudent(r = {}) {
     order: Number.isFinite(+r.order) ? +r.order : 0,
     name: clip(r.name, 30),
     place: clip(r.place, 40),
-    quad: cleanQuad(r.quad),
+    why: clip(r.why, 1500),         // 01 為什麼選這個地方
+    quad: cleanQuad(r.quad),        // 02 數字、觀察／03 訪談、行為
+    problem: clip(r.problem, 600),  // 03 一句話說出問題
+    assets: cleanAssets(r.assets),  // 04 這裡有什麼可以用
+    run: cleanRun(r.run),           // 06 這件事怎麼活下去
+    risks: cleanRisks(r.risks),     // 07 它為什麼可能失敗
     advice: clip(r.advice, 2000),
     note: clip(r.note, 2000),
     ideas: list(r.ideas, 20, 1000),
@@ -126,7 +146,7 @@ export default async (req) => {
   try {
     if (req.method === "GET" && route === "config") {
       const c = await store.get("config", { type: "json" });
-      return json({ config: c || {} });
+      return json({ config: c || {}, api: API_VERSION });
     }
     if (req.method !== "POST") return json({ error: "method" }, 405);
     let body = {};
@@ -155,12 +175,13 @@ export default async (req) => {
       const prev = a.hit.data, s = body.student || {};
       const rec = cleanStudent({
         ...prev,
-        place: s.place, quad: s.quad, ideas: s.ideas, tables: s.tables,
+        place: s.place, why: s.why, quad: s.quad, problem: s.problem, assets: s.assets,
+        ideas: s.ideas, run: s.run, tables: s.tables, risks: s.risks,
         updatedAt: Date.now(), updatedBy: "student",
       });
       await pushHistory(store, a.hit.id, prev, "student");
       await store.setJSON("s/" + a.hit.id, rec);
-      return json({ ok: true, id: a.hit.id, student: rec });
+      return json({ ok: true, id: a.hit.id, student: rec, api: API_VERSION });
     }
 
     // ---- 老師後台 ----
@@ -176,7 +197,7 @@ export default async (req) => {
         const all = await loadAll(store);
         const { blobs } = await store.list({ prefix: "p/" });
         const pins = new Set(blobs.map((b) => b.key.slice(2)));
-        return json({ students: all.map((r) => ({ ...r, hasPin: pins.has(r.id) })), config: c || {} });
+        return json({ students: all.map((r) => ({ ...r, hasPin: pins.has(r.id) })), config: c || {}, api: API_VERSION });
       }
       if (action === "save") {
         const rec = cleanStudent(body.student);

@@ -818,6 +818,13 @@ async function saveMine(){
   const before=analyze(STUDENTS[current]);
   try{
     const d=await api("save",{name:STUDENTS[current].name,pin:MYPIN,student:draft});
+    if(d.api!==3){ // 後端還是舊版：新欄位會被丟掉，先保留草稿
+      STUDENTS={[d.id]:d.student};current=d.id;
+      try{localStorage.setItem(draftKey(),JSON.stringify({base:d.student.updatedAt||0,draft}))}catch(e){}
+      const st=$("sSaveSt");if(st){st.textContent="沒有完整儲存";st.classList.add("dirty")}
+      toast("網站後端還是舊版，01、03、04、06、07 的內容存不進去。內容已先保留在這台裝置，請通知老師更新。");
+      return;
+    }
     clearDraft();STUDENTS={[d.id]:d.student};current=d.id;
     const after=analyze(d.student);
     const gained=after.steps.map((v,i)=>v&&!before.steps[i]?i:-1).filter(i=>i>=0);
@@ -934,7 +941,7 @@ async function initData(){
 let edId=null,ed=null,edDirty=false,edBase=0,HASPIN={};
 const NEW_ID="__new__";
 function setDirty(v){edDirty=v;$("dirty").hidden=!v;$("save").disabled=!v;$("discard").hidden=!v}
-async function loadAll(){const d=await api("admin",{password:PW,action:"list"});ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
+async function loadAll(){const d=await api("admin",{password:PW,action:"list"});if(d.api!==3)setTimeout(()=>toast("注意：Netlify 上的後端（netlify/functions/api.mjs）還是舊版，同學的 01、03、04、06、07 存不進去，請重新上傳 netlify 資料夾"),400);ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
 $("teacherBtn").onclick=async()=>{
   if(!PW){try{PW=sessionStorage.getItem("jfd_pw")||""}catch(e){}}
   if(PW){try{await loadAll();$("admin").hidden=false;return}catch(e){PW=""}}
