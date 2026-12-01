@@ -242,12 +242,15 @@ body.presenting .brand,body.presenting .hud,body.presenting .teacher-btn,body.pr
 .show-title h1{font-family:var(--display);font-size:clamp(24px,4vw,40px);margin:0;color:var(--deep);line-height:1.2}
 .show-title div{font-weight:700;color:var(--muted)}
 .show-tools{display:flex;gap:6px;flex-wrap:wrap}
-.show-card{align-self:center;width:min(1000px,100%);background:rgba(255,255,255,.96);border-radius:24px;box-shadow:0 14px 40px rgba(20,60,70,.28);padding:16px 22px 18px;max-height:46vh;display:flex;flex-direction:column;gap:10px}
+.show-card{align-self:center;width:min(1100px,100%);background:rgba(255,255,255,.96);border-radius:24px;box-shadow:0 14px 40px rgba(20,60,70,.28);padding:16px 22px 18px;max-height:64vh;display:flex;flex-direction:column;gap:10px}
 .show-head{display:flex;align-items:center;gap:12px}
 .show-head .qn{font-family:var(--display);font-size:38px;color:var(--accent);line-height:1}
 .show-head h2{margin:0;font-size:clamp(20px,2.6vw,28px);color:var(--deep);flex:1}
 .show-head .pg{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.show-body{overflow-y:auto;font-size:clamp(16px,1.9vw,21px);line-height:1.6;min-height:0}
+.show-body{overflow-y:auto;font-size:21px;line-height:1.55;min-height:0;flex:1}
+body.show-big .show-card{max-height:calc(100vh - 170px);height:calc(100vh - 170px);width:min(1400px,100%)}
+body.show-big .show-title{padding:6px 14px}
+body.show-big .show-title h1{font-size:clamp(20px,2.6vw,28px)}
 .show-body ul{margin:4px 0;padding-left:1.2em}
 .show-body .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .show-body .box{background:var(--soft);border-radius:14px;padding:10px 14px}
@@ -258,12 +261,17 @@ body.presenting .brand,body.presenting .hud,body.presenting .teacher-btn,body.pr
 .show-nav .dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
 .show-nav .dots button{width:30px;height:30px;border-radius:50%;border:none;background:var(--soft);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
 .show-nav .dots button.on{background:var(--accent);color:#fff}
-@media (max-width:760px){.show{padding:10px 10px 58px}.show-card{max-height:52vh;padding:12px 14px}.show-head .qn{font-size:28px}.show-nav .dots{display:none}}
+@media (max-width:760px){.show{padding:10px 10px 58px}.show-card{max-height:70vh;padding:12px 14px}body.show-big .show-card{height:calc(100vh - 150px);max-height:calc(100vh - 150px)}.show-head .qn{font-size:28px}.show-nav .dots{display:none}}
 .placebar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:12;background:rgba(255,255,255,.97);border-radius:999px;box-shadow:0 8px 24px rgba(20,60,70,.25);padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px)}
 .placebar span{font-size:14px;font-weight:700;color:var(--deep)}
 .placebar small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 body.placing .panel,body.placing .teacher-btn{display:none!important}
 body.placing #scene{cursor:grab}
+label.ck{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--deep);font-size:15px;cursor:pointer;background:var(--soft);border-radius:12px;padding:10px 12px}
+label.ck input{width:20px;height:20px;accent-color:var(--accent)}
+.lockmsg{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--muted);background:#fff;border-radius:999px;padding:6px 12px;border:1px dashed var(--line)}
+.slist small .can{color:var(--leaf);font-weight:700}
+.slist button.on small .can{color:#bff0cc}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.6}}
@@ -349,7 +357,7 @@ body.placing #scene{cursor:grab}
 </div>
 <div class="show" id="show" hidden>
   <div class="show-top"><div class="show-title"><div class="eb" id="shEb"></div><h1 id="shTitle"></h1><div id="shWho"></div></div>
-    <div class="show-tools"><button class="btn" id="shFs">全螢幕</button><button class="btn" id="shFw">放煙火</button><button class="btn pri" id="shExit">結束報告</button></div></div>
+    <div class="show-tools"><button class="btn" id="shBig">字卡放大</button><button class="btn" id="shFs">全螢幕</button><button class="btn" id="shFw">放煙火</button><button class="btn pri" id="shExit">結束報告</button></div></div>
   <div class="show-card" id="shCard"><div class="show-head"><span class="qn" id="shQn"></span><h2 id="shH"></h2><span class="pg" id="shPg"></span></div>
     <div class="show-body" id="shBody"></div>
     <div class="show-nav"><button class="btn" id="shPrev">← 上一頁</button><div class="dots" id="shDots"></div><button class="go sm" id="shNext">下一頁 →</button></div></div>
@@ -371,7 +379,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mergeCfg=c=>{const o={...CFG_DEFAULT};for(const k in (c||{}))if(k in o&&(c[k]||k==="notice"))o[k]=c[k];return o};
 let toastT;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
 
-const CFG_DEFAULT={title:"解方島",sub:"地方創生規劃與應用",welcome:"歡迎登島！",welcomeSub:"輸入你的名字，找到你的島屋。",hint:"只會看到你自己的盤點、解方和預算",notFound:"島上找不到這個名字。檢查一下有沒有打錯字，或問問老師。",notice:""};
+const CFG_DEFAULT={presentOpen:false,title:"解方島",sub:"地方創生規劃與應用",welcome:"歡迎登島！",welcomeSub:"輸入你的名字，找到你的島屋。",hint:"只會看到你自己的盤點、解方和預算",notFound:"島上找不到這個名字。檢查一下有沒有打錯字，或問問老師。",notice:""};
 const QUAD=[["num","數字","發生了什麼？"],["itv","訪談","為什麼？"],["obs","觀察","現場長什麼樣？"],["beh","行為","他們實際怎麼選擇？"]];
 const ASSETS=[["ren","人","人才、社團、志工"],["wen","文","歷史、信仰、節慶、技藝"],["di","地","地形、空間、景觀"],["chan","產","農漁產品、店家、手藝"],["jing","景","風景、建築、打卡點"]];
 const STEP_INFO=[
@@ -826,7 +834,7 @@ function curDeco(){const d=previewDeco||(STUDENTS[current]||{}).deco||{};return 
 function renderDeco(){
   const d=curDeco();
   $("pBody").innerHTML=`
-  <div class="unlock open"><b>裝飾島屋</b><span>點一下就會蓋上，再點一下就拆掉；蓋好後按「移動裝飾位置」，就可以把它們拖到想放的地方。修改會自動儲存。</span><div class="row"><button class="btn" id="placeBtn" ${d.items.length?"":"disabled"}>移動裝飾位置</button><button class="go sm" data-present="1">上台報告</button><span class="deco-st" id="decoSt"></span></div></div>
+  <div class="unlock open"><b>裝飾島屋</b><span>點一下就會蓋上，再點一下就拆掉；蓋好後按「移動裝飾位置」，就可以把它們拖到想放的地方。修改會自動儲存。</span><div class="row"><button class="btn" id="placeBtn" ${d.items.length?"":"disabled"}>移動裝飾位置</button>${presentBtnHTML(STUDENTS[current])}<span class="deco-st" id="decoSt"></span></div></div>
   <div class="fset"><h4>島屋招牌</h4>${field("你的計畫名稱（最多 16 個字）","d_sign",d.sign,{ph:"例如：西衛麵線體驗工坊"})}</div>
   <div class="fset"><h4>蓋點什麼</h4><div class="deco-grid">${DECOS.map(([id,n,desc])=>`<button class="deco-card ${d.items.includes(id)?"on":""}" data-deco="${id}"><b>${n}</b><small>${desc}</small><span>${d.items.includes(id)?"已蓋上・點一下拆掉":"點一下蓋上"}</span></button>`).join("")}</div></div>
   <div class="fset"><h4>屋頂顏色</h4><div class="sw">${ROOFS.map(c=>`<button data-roof="${c}" style="background:${c}" class="${(d.roof||ROOFS[0])===c?"on":""}" aria-label="屋頂顏色 ${c}"></button>`).join("")}</div>
@@ -891,10 +899,13 @@ async function saveDeco(){
 }
 
 /* ---------- 上台報告 ---------- */
+// 老師開放才能上台：全班開關或這位同學的開關；老師預覽時一律可以看
+const canPresent=rec=>previewing||!!CFG.presentOpen||!!(rec&&rec.presentOpen);
+const presentBtnHTML=rec=>canPresent(rec)?`<button class="go sm" data-present="1">上台報告</button>`:`<span class="lockmsg">上台報告：等老師開放</span>`;
 const SHOT=[{d:26,phi:.92},{d:15,phi:1.05},{d:13,phi:1.15},{d:12,phi:1.1},{d:16,phi:.82},{d:12,phi:1.18},{d:14,phi:1.0},{d:13,phi:1.1},{d:28,phi:.8}];
 function showSlides(rec){
   const a=analyze(rec),q=rec.quad||{},A=rec.assets||{},run=rec.run||{};
-  const li=(arr,n=5)=>(arr||[]).length?`<ul>${arr.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join("")}${arr.length>n?`<li>……還有 ${arr.length-n} 筆</li>`:""}</ul>`:'<p style="color:var(--muted)">（還沒寫）</p>';
+  const li=(arr,n=99)=>(arr||[]).length?`<ul>${arr.slice(0,n).map(x=>`<li>${esc(x)}</li>`).join("")}${arr.length>n?`<li>……還有 ${arr.length-n} 筆</li>`:""}</ul>`:'<p style="color:var(--muted)">（還沒寫）</p>';
   const txt=t=>(t||"").trim()?`<p style="margin:0;white-space:pre-wrap">${esc(t)}</p>`:'<p style="color:var(--muted)">（還沒寫）</p>';
   const sign=((rec.deco||{}).sign||"").trim();
   const risks=(rec.risks||[]).filter(x=>(x.risk||"").trim()||(x.plan||"").trim());
@@ -903,8 +914,8 @@ function showSlides(rec){
     ["","我的島屋",`<div class="cols"><div class="box"><small>報告人</small><div class="big">${esc(rec.name)}</div></div><div class="box"><small>我的地方</small><div class="big">${esc(rec.place||"—")}</div></div>${sign?`<div class="box"><small>計畫名稱</small><div class="big">${esc(sign)}</div></div>`:""}</div>`],
     ["01",STEP_INFO[0][1],`<div class="box" style="margin-bottom:8px"><small>我的地方</small><b>${esc(rec.place||"—")}</b></div>${txt(rec.why)}`],
     ["02",STEP_INFO[1][1],`<div class="cols"><div class="box"><small>數字・發生了什麼？</small>${li(q.num)}</div><div class="box"><small>觀察・現場長什麼樣？</small>${li(q.obs)}</div></div>`],
-    ["03",STEP_INFO[2][1],`${(rec.problem||"").trim()?`<p class="quote">${esc(rec.problem)}</p>`:""}<div class="cols"><div class="box"><small>訪談・為什麼？</small>${li(q.itv,3)}</div><div class="box"><small>行為・他們實際怎麼選擇？</small>${li(q.beh,3)}</div></div>`],
-    ["04",STEP_INFO[3][1],`<div class="cols">${ASSETS.filter(([k])=>(A[k]||[]).length).map(([k,t,sub])=>`<div class="box"><small>${t}・${sub}</small>${li(A[k],4)}</div>`).join("")||'<p style="color:var(--muted)">（還沒寫）</p>'}</div>`],
+    ["03",STEP_INFO[2][1],`${(rec.problem||"").trim()?`<p class="quote">${esc(rec.problem)}</p>`:""}<div class="cols"><div class="box"><small>訪談・為什麼？</small>${li(q.itv)}</div><div class="box"><small>行為・他們實際怎麼選擇？</small>${li(q.beh)}</div></div>`],
+    ["04",STEP_INFO[3][1],`<div class="cols">${ASSETS.filter(([k])=>(A[k]||[]).length).map(([k,t,sub])=>`<div class="box"><small>${t}・${sub}</small>${li(A[k])}</div>`).join("")||'<p style="color:var(--muted)">（還沒寫）</p>'}</div>`],
     ["05",STEP_INFO[4][1],(rec.ideas||[]).length?`<ul>${rec.ideas.map(x=>`<li style="margin:6px 0"><b>${esc(x)}</b></li>`).join("")}</ul>`:'<p style="color:var(--muted)">（還沒寫）</p>'],
     ["06",STEP_INFO[5][1],`<div class="cols">${[["who","誰來做？"],["money","錢從哪裡來？"],["last","一年後還在嗎？"]].map(([k,t])=>`<div class="box"><small>${t}</small>${esc(run[k]||"（還沒寫）")}</div>`).join("")}<div class="box"><small>需要的預算</small><div class="big">${fmt(a.total)} 元</div>${rows.length?`<ul style="font-size:.85em">${rows.map(r=>`<li>${esc(r.item)}：${fmt(r.subN)} 元</li>`).join("")}</ul>`:""}</div></div>`],
     ["07",STEP_INFO[6][1],risks.length?`<div class="cols">${risks.map(x=>`<div class="box"><small style="color:var(--warn)">可能失敗的原因</small>${esc(x.risk||"—")}<small style="color:var(--leaf);margin-top:6px">我的因應方式</small>${esc(x.plan||"—")}</div>`).join("")}</div>`:'<p style="color:var(--muted)">（還沒寫）</p>'],
@@ -912,7 +923,8 @@ function showSlides(rec){
 }
 let SL=[];
 function startShow(){
-  const rec=STUDENTS[current];if(!rec)return;if(placing)endPlacing();
+  const rec=STUDENTS[current];if(!rec)return;
+  if(!canPresent(rec)){toast("上台報告要等老師開放");return}if(placing)endPlacing();
   if(sDirty){toast("作業還沒儲存，先按「儲存」再上台");return}
   SL=showSlides(rec);slide=0;presenting=true;document.body.classList.add("presenting");$("show").hidden=false;tagEl.hidden=true;
   const sign=((rec.deco||{}).sign||"").trim();
@@ -923,15 +935,25 @@ function startShow(){
 }
 function goSlide(i){
   slide=Math.max(0,Math.min(SL.length-1,i));const [n,h,body]=SL[slide];
-  $("shQn").textContent=n;$("shH").textContent=h;$("shPg").textContent=`${slide+1} / ${SL.length}`;$("shBody").innerHTML=body;$("shBody").scrollTop=0;
+  $("shQn").textContent=n;$("shH").textContent=h;$("shPg").textContent=`${slide+1} / ${SL.length}`;$("shBody").innerHTML=body;$("shBody").scrollTop=0;fitShow();
   $("shPrev").disabled=slide===0;$("shNext").textContent=slide===SL.length-1?"結束報告":"下一頁 →";
   $("shDots").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===slide));
   if(myPlot){const sh=SHOT[slide]||SHOT[0];camG.tx=myPlot.pos.x;camG.ty=myPlot.pos.y+1.2;camG.tz=myPlot.pos.z;camG.dist=sh.d*(innerWidth<760?1.35:1);camG.phi=sh.phi}
   applyOffset();
   if(slide===SL.length-1){celebrate();confetti()}
 }
+// 內容太多時把字縮小到放得下（最小 13px），放不下才捲動
+function fitShow(){
+  const b=$("shBody");if(!b||$("show").hidden)return;
+  const big=document.body.classList.contains("show-big");
+  let f=Math.round(Math.max(15,Math.min(big?30:24,innerWidth/(big?44:54))));
+  b.style.fontSize=f+"px";
+  while(b.scrollHeight>b.clientHeight+2&&f>13){f--;b.style.fontSize=f+"px"}
+}
+$("shBig").onclick=()=>{const on=document.body.classList.toggle("show-big");$("shBig").textContent=on?"字卡縮小":"字卡放大";fitShow();applyOffset()};
+window.addEventListener("resize",()=>{if(presenting){fitShow();applyOffset()}});
 function endShow(){
-  presenting=false;document.body.classList.remove("presenting");$("show").hidden=true;
+  presenting=false;document.body.classList.remove("presenting","show-big");$("shBig").textContent="字卡放大";$("show").hidden=true;
   try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   applyOffset();focusPlot();
 }
@@ -1054,9 +1076,9 @@ function renderPanel(){
   if(tab==="home"){
     if(CFG.notice)h+=`<div class="notice"><b>老師的公告</b>${esc(CFG.notice)}</div>`;
     if(rec.note)h+=`<div class="advice"><b>老師給你的話</b><p>${esc(rec.note)}</p></div>`;
-    if(complete)h+=`<div class="unlock open"><b>7 題全部完成！已解鎖</b><span>可以裝飾你的島屋，再用「上台報告」直接做口頭報告。</span><div class="row"><button class="go sm" data-present="1">上台報告</button>${previewing?"":'<button class="btn" data-godeco="1">裝飾島屋</button>'}</div></div>`;
-    else if(previewing)h+=`<div class="unlock"><b>老師預覽</b><span>這位同學還沒完成 7 題，老師仍可以先看報告畫面。</span><div class="row"><button class="btn" data-present="1">上台報告（預覽）</button></div></div>`;
-    else h+=`<div class="unlock"><b>完成 7 題就能解鎖（目前 ${a.done}/${NSTEP}）</b><span>蓋風車、燈塔、菜宅、天人菊花圃、漁船……把島屋裝飾好，再用「上台報告」直接做口頭報告。</span></div>`;
+    const can=canPresent(rec);
+    if(complete)h+=`<div class="unlock open"><b>7 題全部完成！已解鎖「裝飾島屋」</b><span>${can?"老師已開放上台報告，可以直接用你的島屋做口頭報告。":"先把島屋裝飾好，上台報告要等老師開放。"}</span><div class="row">${presentBtnHTML(rec)}${previewing?"":'<button class="btn" data-godeco="1">裝飾島屋</button>'}</div></div>`;
+    else h+=`<div class="unlock${can?" open":""}"><b>完成 7 題就能解鎖「裝飾島屋」（目前 ${a.done}/${NSTEP}）</b><span>${previewing?"老師預覽：可以先看這位同學的報告畫面。":can?"老師已開放上台報告。":"蓋風車、燈塔、菜宅、天人菊花圃、漁船……上台報告要等老師開放。"}</span>${can?`<div class="row">${presentBtnHTML(rec)}</div>`:""}</div>`;
     h+=`<div><div class="h3">島屋怎麼蓋起來</div><ol class="steps">${STEP_INFO.map(([n,t,piece,cond],i)=>`<li class="${a.steps[i]?"done":""}"><span class="ck">${a.steps[i]?"✓":n}</span><span>${n}｜${t}<small>${cond}・完成就會${piece}</small></span></li>`).join("")}</ol></div>`;
     h+=`<div><div class="h3">接下來的任務</div>${a.todo.length?`<ul class="todo">${a.todo.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>${previewing?"":`<div class="todo-go"><button class="go sm" data-goedit="1">去填寫作業</button></div>`}`:`<div class="none">任務全部完成，島屋燈火通明！</div>`}</div>`;
     if(rec.advice)h+=`<div class="advice"><b>老師的下一步建議</b><p>${esc(rec.advice)}</p></div>`;
@@ -1204,12 +1226,17 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 // 同學在島上時，定期拿老師最新修改的內容
 async function refreshMine(){
-  if(!current||previewing||sDirty||sSaving)return;
-  try{const d=await api("login",{name:STUDENTS[current].name,pin:MYPIN||undefined});
-    if(JSON.stringify(d.student)!==JSON.stringify(STUDENTS[current])){STUDENTS={[d.id]:d.student};current=d.id;placeMyHouse(current);renderPanel()}}
-  catch(err){if(err.code==="not_found"||err.code==="pin_required"||err.code==="bad_pin")logout()}
+  if(!current||previewing||sSaving||placing||drag)return;
+  let changed=false;
+  try{const c=await api("config");const nc=mergeCfg(c.config);if(JSON.stringify(nc)!==JSON.stringify(CFG)){CFG=nc;applyCfg();changed=true}}catch(e){}
+  if(!sDirty){
+    try{const d=await api("login",{name:STUDENTS[current].name,pin:MYPIN||undefined});
+      if(JSON.stringify(d.student)!==JSON.stringify(STUDENTS[current])){STUDENTS={[d.id]:d.student};current=d.id;placeMyHouse(current);changed=true}}
+    catch(err){if(err.code==="not_found"||err.code==="pin_required"||err.code==="bad_pin"){logout();return}}
+  }
+  if(changed&&current&&tab!=="edit")renderPanel();
 }
-setInterval(refreshMine,60000);
+setInterval(refreshMine,20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshMine()});
 function applyCfg(){
   $("siteTitle").textContent=CFG.title||CFG_DEFAULT.title;$("siteSub").textContent=CFG.sub||"";
@@ -1258,7 +1285,7 @@ function renderStuList(){
   let h=`<button data-id="__cfg" class="${edId==="__cfg"?"on":""}"><span>網站文字與公告<small>登島畫面、所有人看到的公告</small></span></button><div class="sec">同學（${Object.keys(ALL).length}）</div>`;
   sortedIds().filter(id=>!q||norm(ALL[id].name).includes(q)||norm(ALL[id].place).includes(q)).forEach(id=>{
     const r=ALL[id],a=analyze(r);
-    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}${HASPIN[id]?"・已設密碼":""}${r.updatedBy==="student"?`<br><span class="upd">同學更新 ${tfmt(r.updatedAt)}</span>`:""}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(NSTEP-a.done)}</span></button>`;
+    h+=`<button data-id="${esc(id)}" class="${edId===id?"on":""}"><span>${esc(r.name)}<small>${esc(r.place||"地點未填")}${HASPIN[id]?"・已設密碼":""}${r.presentOpen?'・<span class="can">可上台</span>':""}${r.updatedBy==="student"?`<br><span class="upd">同學更新 ${tfmt(r.updatedAt)}</span>`:""}</small></span><span class="st">${"★".repeat(a.done)}${"☆".repeat(NSTEP-a.done)}</span></button>`;
   });
   if(edId===NEW_ID)h+=`<button class="on"><span>${esc(ed.name||"新同學")}<small>尚未儲存</small></span></button>`;
   $("slist").innerHTML=h;
@@ -1295,17 +1322,21 @@ function renderCfgEditor(){
   <div class="frow">${field("歡迎標題","welcome",ed.welcome)}${field("歡迎說明","welcomeSub",ed.welcomeSub)}</div>
   <div class="frow">${field("輸入框下方提示","hint",ed.hint)}${field("找不到名字時的訊息","notFound",ed.notFound)}</div></div>
   <div class="fset"><h4>給所有同學的公告</h4>${field("公告","notice",ed.notice,{area:true,hint:"會出現在每位同學「我的島屋」最上方；留白就不顯示",ph:"例如：下週三上課前，把訪談格補上至少一筆。"})}</div>`;
+  $("edBody").insertAdjacentHTML("afterbegin",`<div class="fset"><h4>上台報告</h4><label class="ck" for="cfgPresent"><input type="checkbox" id="cfgPresent" ${ed.presentOpen?"checked":""}>全班開放上台報告</label><div class="edit-hint">打開並按「儲存」後，所有同學的島屋約 20 秒內會出現「上台報告」按鈕。只想開放給某一位同學，請到他的頁面勾選。</div></div>`);
+  $("cfgPresent").onchange=e=>{ed.presentOpen=e.target.checked;setDirty(true)};
   $("edBody").querySelectorAll("[data-k]").forEach(el=>el.oninput=()=>{ed[el.dataset.k]=el.value;setDirty(true)});
 }
 function renderStuEditor(){
   barFor("stu");
   $("edBody").innerHTML=`
   <div class="fset"><h4>基本資料與老師的文字</h4><div class="frow">${field("姓名","a_name",ed.name,{hint:"同學登島時要輸入的名字"})}</div>
+    <label class="ck" for="stuPresent"><input type="checkbox" id="stuPresent" ${ed.presentOpen?"checked":""}>開放這位同學上台報告</label>
     ${field("老師的下一步建議","a_advice",ed.advice,{area:true})}
     ${field("老師給你的話","a_note",ed.note,{area:true,hint:"選填，只有這位同學看得到",ph:"例如：預算表重算後，下週帶來給我看。"})}</div>
   ${workForm(ed,"a_")}`;
   bindWork($("edBody"),ed,"a_",()=>setDirty(true));
   $("f_a_name").addEventListener("input",e=>$("edTitle").textContent=e.target.value||"新同學");
+  $("stuPresent").onchange=e=>{ed.presentOpen=e.target.checked;setDirty(true)};
 }
 function rowCalc(r){const v=[r.unit,r.qty,r.times].map(num).filter(x=>x!=null);if(!v.length)return["",false];const c=v.reduce((a,b)=>a*b,1),s=num(r.sub);return[`= ${fmt(c)}`,s!=null&&s!==c]}
 function renderBudgetEd(box,tgt,mark,pre){
@@ -1330,7 +1361,7 @@ function renderBudgetEd(box,tgt,mark,pre){
 }
 function cleanRec(r){
   const L=a=>(a||[]).map(x=>String(x).trim()).filter(Boolean),T=x=>String(x||"").trim();
-  return {order:r.order||0,name:T(r.name),place:T(r.place),why:T(r.why),problem:T(r.problem),
+  return {order:r.order||0,presentOpen:!!r.presentOpen,name:T(r.name),place:T(r.place),why:T(r.why),problem:T(r.problem),
     quad:Object.fromEntries(QUAD.map(([k])=>[k,L(r.quad[k])])),
     assets:Object.fromEntries(ASSETS.map(([k])=>[k,L((r.assets||{})[k])])),
     run:{who:T((r.run||{}).who),money:T((r.run||{}).money),last:T((r.run||{}).last)},
