@@ -9,7 +9,7 @@ import { getStore } from "@netlify/blobs";
 import SEEDS from "./seeds.mjs";
 
 export const config = { path: "/api/*" };
-const API_VERSION = 4; // 7 題版；前端會檢查這個數字
+const API_VERSION = 5; // 5：老師開放上台報告 // 7 題版；前端會檢查這個數字
 
 const QK = ["num", "itv", "obs", "beh"];
 const AK = ["ren", "wen", "di", "chan", "jing"]; // 04 這裡有什麼可以用：人文地產景
@@ -91,6 +91,7 @@ function cleanStudent(r = {}) {
     ideas: list(r.ideas, 20, 1000),
     tables: cleanTables(r.tables),
     deco: cleanDeco(r.deco),        // 完成後的裝飾與招牌
+    presentOpen: r.presentOpen === true, // 老師開放這位同學上台報告
     updatedAt: Number(r.updatedAt) || 0,
     updatedBy: r.updatedBy === "student" || r.updatedBy === "teacher" ? r.updatedBy : "",
   };
@@ -98,6 +99,7 @@ function cleanStudent(r = {}) {
 function cleanConfig(c = {}) {
   const o = {};
   for (const k of CFG_KEYS) o[k] = clip(c[k], k === "notice" ? 1000 : 200);
+  o.presentOpen = c.presentOpen === true; // 全班開放上台報告
   return o;
 }
 async function sha(text) {

@@ -1258,7 +1258,7 @@ async function initData(){
 let edId=null,ed=null,edDirty=false,edBase=0,HASPIN={};
 const NEW_ID="__new__";
 function setDirty(v){edDirty=v;$("dirty").hidden=!v;$("save").disabled=!v;$("discard").hidden=!v}
-async function loadAll(){const d=await api("admin",{password:PW,action:"list"});if((d.api||0)<4)setTimeout(()=>toast("注意：Netlify 上的後端（netlify/functions/api.mjs）還是舊版，同學的 01、03、04、06、07 存不進去，請重新上傳 netlify 資料夾"),400);ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
+async function loadAll(){const d=await api("admin",{password:PW,action:"list"});if((d.api||0)<5)setTimeout(()=>toast("注意：Netlify 上的後端（netlify/functions/api.mjs）還是舊版，作業欄位、裝飾、開放上台等功能可能存不進去。請把 netlify 資料夾重新上傳到 GitHub。"),400);ALL={};HASPIN={};d.students.forEach(r=>{ALL[r.id]=r.data;HASPIN[r.id]=!!r.hasPin});CFG=mergeCfg(d.config);applyCfg();renderStuList()}
 $("teacherBtn").onclick=async()=>{
   if(!PW){try{PW=sessionStorage.getItem("jfd_pw")||""}catch(e){}}
   if(PW){try{await loadAll();$("admin").hidden=false;return}catch(e){PW=""}}
@@ -1372,12 +1372,15 @@ function cleanRec(r){
 $("save").onclick=async()=>{
   if(!edDirty)return;$("save").disabled=true;
   try{
-    if(edId==="__cfg"){const d=await api("admin",{password:PW,action:"config",config:ed});CFG=mergeCfg(d.config);applyCfg();if(current)renderPanel();toast("網站文字已儲存")}
+    if(edId==="__cfg"){const want=!!ed.presentOpen;const d=await api("admin",{password:PW,action:"config",config:ed});CFG=mergeCfg(d.config);applyCfg();if(current)renderPanel();
+      toast(want&&d.config.presentOpen!==true?"注意：Netlify 上的後端還是舊版，「全班開放上台」沒有存進去。請把 netlify 資料夾重新上傳到 GitHub。":"網站文字已儲存")}
     else{
       const rec=cleanRec(ed);
       if(!rec.name){toast("請先填姓名");$("save").disabled=false;return}
       const d=await api("admin",{password:PW,action:"save",id:edId===NEW_ID?"":edId,student:rec,baseUpdatedAt:edBase,force:forceSave});forceSave=false;edBase=d.student.updatedAt||0;
-      ALL[d.id]=d.student;edId=d.id;ed=clone(d.student);toast(`${d.student.name} 的資料已儲存`);
+      ALL[d.id]=d.student;edId=d.id;ed=clone(d.student);
+      if(rec.presentOpen&&d.student.presentOpen!==true)toast("注意：Netlify 上的後端還是舊版，「開放上台」沒有存進去。請把 netlify 資料夾重新上傳到 GitHub。");
+      else toast(`${d.student.name} 的資料已儲存`);
       if(current===d.id){STUDENTS={[d.id]:d.student};placeMyHouse(d.id);renderPanel()}
     }
     setDirty(false);barFor(edId==="__cfg"?"cfg":"stu");renderStuList();
